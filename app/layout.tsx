@@ -53,10 +53,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/homepage-hero.png",
-        width: 1672,
-        height: 941,
-        alt: "A joyful church community at CAC FITA London City of Refuge",
+        url: "/gallery/fullsizerender.jpg",
+        width: 1200,
+        height: 1600,
+        alt: "Worship and prayer at CAC FITA London City of Refuge",
       },
       {
         url: "/cac-logo.png",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: titleDefault,
     description,
-    images: ["/homepage-hero.png"],
+    images: ["/gallery/fullsizerender.jpg"],
   },
   robots: {
     index: true,

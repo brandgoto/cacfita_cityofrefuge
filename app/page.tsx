@@ -1,12 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, CalendarDays, MapPin } from "lucide-react";
 import { ButtonLink, EventSummary, ExpectationGrid, Eyebrow, SectionHeading, SiteFrame, SocialLinks } from "@/components/site-shell";
+import { galleryHighlights } from "@/lib/gallery-data";
 import { site } from "@/lib/site-data";
 
 export default function HomePage() {
   return <SiteFrame><main>
     <section className="home-hero">
-      <Image className="home-hero-image" src="/homepage-hero.png" alt="A joyful, multicultural church community worshipping together" fill priority sizes="100vw" />
+      <Image className="home-hero-image" src="/gallery/fullsizerender.jpg" alt="Worship and prayer at a City of Refuge gathering in London" fill priority sizes="100vw" />
       <div className="home-hero-shade" />
       <div className="container home-hero-content">
         <Eyebrow light>Rooted in Faith Together</Eyebrow>
@@ -41,7 +43,19 @@ export default function HomePage() {
 
     <section className="movement-section"><div className="container movement-grid">
       <div className="movement-copy"><Eyebrow light>Our movement</Eyebrow><p className="movement-script">Rooted in Faith</p><h2>Together.</h2><p>Grounded in Christ, strengthened through prayer and growing side by side as one church family.</p><ButtonLink href="/about" tone="white">What we believe</ButtonLink></div>
-      <div className="movement-media"><Image src="/worship-leader.jpg" alt="Worship at a City of Refuge gathering" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+      <div className="movement-media"><Image src="/musicians.jpg" alt="Worship musicians rehearsing for a City of Refuge gathering" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+    </div></section>
+
+    <section className="section home-gallery-tease"><div className="container">
+      <SectionHeading eyebrow="From our gatherings" title={<>Moments that feel like <em>home.</em></>} copy="A glimpse of worship, prayer and community as City of Refuge grows in London." />
+      <div className="home-gallery-strip">
+        {galleryHighlights.map((photo) => (
+          <Link key={photo.src} href="/gallery" aria-label={`View gallery: ${photo.caption}`}>
+            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 50vw, 16vw" />
+          </Link>
+        ))}
+      </div>
+      <div className="center-action"><ButtonLink href="/gallery" tone="navy">Open the gallery</ButtonLink></div>
     </div></section>
 
     <section className="section expectations-section"><div className="container"><SectionHeading eyebrow="What you’ll find here" title={<>Come as you are.<br /><em>There is room for you.</em></>} copy="A thoughtful, joyful church experience centred on Jesus and shaped around real life." /><ExpectationGrid /><div className="center-action"><ButtonLink href="/visit" tone="navy">Your first Sunday</ButtonLink></div></div></section>

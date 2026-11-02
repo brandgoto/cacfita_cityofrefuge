@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "Plan Your Visit | CAC FITA London City of Refuge",
     description: "Your first Sunday starts here. Come worship, connect and grow with City of Refuge in London, Ontario.",
     url: "/visit",
-    images: [{ url: "/community-gathering.jpg", alt: "People at a City of Refuge gathering in London" }],
+    images: [{ url: "/gallery/img-1770.jpg", alt: "A guest at a City of Refuge gathering in London" }],
   },
 };
 
@@ -25,7 +25,7 @@ const expectations = [
 ];
 
 export default function VisitPage() { return <SiteFrame><main>
-  <PageHero eyebrow="Plan your visit" title={<>Your first Sunday<br /><em>starts here.</em></>} copy="Whether you’re looking for a church home, exploring faith, or simply looking for a community to worship with, you’re welcome at City of Refuge." image="/community-gathering.jpg"><ButtonLink href="#coming">Let us know you’re coming</ButtonLink><ButtonLink href={site.directionsUrl} tone="white" external>Get directions</ButtonLink></PageHero>
+  <PageHero eyebrow="Plan your visit" title={<>Your first Sunday<br /><em>starts here.</em></>} copy="Whether you’re looking for a church home, exploring faith, or simply looking for a community to worship with, you’re welcome at City of Refuge." image="/gallery/img-1770.jpg"><ButtonLink href="#coming">Let us know you’re coming</ButtonLink><ButtonLink href={site.directionsUrl} tone="white" external>Get directions</ButtonLink></PageHero>
 
   <section className="section visit-details" id="details"><div className="container visit-layout"><div><p className="event-label">Our next in-person gathering</p><h2>Sunday,<br /><em>November 15.</em></h2><p className="large-copy">We’d love to welcome you at Courtyard by Marriott London.</p><p>Service time will be announced shortly. Share your details below and we’ll keep you informed.</p><ButtonLink href="#coming" tone="navy">Let us know you’re coming</ButtonLink></div><div className="visit-card"><div><Clock3 /><span><small>Next gathering</small><strong>Sunday, November 15, 2026</strong><em>Service time will be announced shortly.</em></span></div><div><MapPin /><span><small>{site.venue}</small><strong>864 Exeter Road, London, Ontario</strong></span></div><ButtonLink href={site.directionsUrl} external>Open in Google Maps</ButtonLink></div></div></section>
 

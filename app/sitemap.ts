@@ -5,6 +5,7 @@ const pages = [
   { path: "", priority: 1, changeFrequency: "weekly" as const },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/events", priority: 0.9, changeFrequency: "weekly" as const },
+  { path: "/gallery", priority: 0.8, changeFrequency: "weekly" as const },
   { path: "/visit", priority: 0.9, changeFrequency: "weekly" as const },
   { path: "/connect", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/ads", priority: 0.6, changeFrequency: "weekly" as const },

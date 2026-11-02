@@ -5,9 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, CalendarDays, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { SocialBrandIcon } from "@/components/social-icons";
 import { expectations, site, socialLinks } from "@/lib/site-data";
 
-const nav = [["Home", "/"], ["About", "/about"], ["Events", "/events"], ["Visit", "/visit"], ["Connect", "/connect"]] as const;
+const nav = [["Home", "/"], ["About", "/about"], ["Events", "/events"], ["Gallery", "/gallery"], ["Visit", "/visit"], ["Connect", "/connect"]] as const;
 
 export function ButtonLink({ href, children, tone = "gold", external = false }: { href: string; children: React.ReactNode; tone?: "gold" | "navy" | "outline" | "white"; external?: boolean }) {
   return <Link className={`button button-${tone}`} href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{children}<ArrowRight aria-hidden="true" /></Link>;
@@ -25,11 +26,50 @@ export function Navbar() {
 }
 
 export function Footer() {
-  return <footer className="site-footer"><div className="container footer-grid">
-    <div className="footer-brand"><Image src="/cac-logo.png" alt="" width={357} height={298} /><div><small>CAC FITA London</small><strong>City of Refuge</strong><p>London, Ontario, Canada</p></div></div>
-    <div><p className="footer-kicker">A place to grow</p><p>A Christ-centred community for faith, prayer, worship, biblical teaching and life together.</p></div>
-    <nav aria-label="Footer navigation">{nav.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}<Link href={site.parentUrl} target="_blank">Parent church</Link></nav>
-  </div><div className="container footer-bottom"><span>© 2026 CAC FITA London City of Refuge</span><span>{site.movement}</span></div></footer>;
+  const liveSocial = socialLinks.filter((item) => item.href !== "#");
+  return (
+    <footer className="site-footer">
+      <div className="container footer-grid">
+        <div className="footer-brand">
+          <Image src="/cac-logo.png" alt="" width={357} height={298} />
+          <div>
+            <small>CAC FITA London</small>
+            <strong>City of Refuge</strong>
+            <p>London, Ontario, Canada</p>
+          </div>
+        </div>
+        <div>
+          <p className="footer-kicker">A place to grow</p>
+          <p>A Christ-centred community for faith, prayer, worship, biblical teaching and life together.</p>
+          {liveSocial.length > 0 && (
+            <nav className="footer-social" aria-label="Social links">
+              {liveSocial.map((item) => (
+                <a
+                  key={item.label}
+                  className="footer-social-link"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${item.label} (opens in a new tab)`}
+                  title={item.label}
+                >
+                  <SocialBrandIcon label={item.label} />
+                </a>
+              ))}
+            </nav>
+          )}
+        </div>
+        <nav aria-label="Footer navigation">
+          {nav.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+          <Link href={site.parentUrl} target="_blank">Parent church</Link>
+        </nav>
+      </div>
+      <div className="container footer-bottom">
+        <span>© 2026 CAC FITA London City of Refuge</span>
+        <span>{site.movement}</span>
+      </div>
+    </footer>
+  );
 }
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {

@@ -21,7 +21,7 @@ export const socialLinks = [
   { label: "Facebook", href: "#", placeholder: "FACEBOOK_URL" },
   { label: "TikTok", href: "https://www.tiktok.com/@cacfitacityofrefuge" },
   { label: "YouTube", href: "#", placeholder: "YOUTUBE_URL" },
-  { label: "WhatsApp", href: "#", placeholder: "WHATSAPP_URL" },
+  { label: "WhatsApp", href: "https://chat.whatsapp.com/LBfCDh5L0mr4UTf0PEsUAq" },
 ] as const;
 
 export const expectations = [

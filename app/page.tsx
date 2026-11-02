@@ -9,40 +9,44 @@ export default function HomePage() {
       <Image className="home-hero-image" src="/homepage-hero.png" alt="A joyful, multicultural church community worshipping together" fill priority sizes="100vw" />
       <div className="home-hero-shade" />
       <div className="container home-hero-content">
-        <Eyebrow light>Christ Apostolic Church · First in the Americas</Eyebrow>
-        <h1><span>CAC FITA</span>London</h1>
-        <p className="hero-titleline">City of Refuge</p>
-        <p className="hero-copy">A new Christ-centred church community in London, Ontario—rooted in faith, growing in purpose and becoming family.</p>
-        <div className="button-row"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href="/events" tone="white">Launch weekend</ButtonLink></div>
+        <Eyebrow light>Rooted in Faith Together</Eyebrow>
+        <h1 className="home-hero-statement">A place to worship.<br /><span>A place to grow.</span><br />A place to belong.</h1>
+        <p className="hero-copy">Welcome to CAC FITA London City of Refuge — a Christ-centred church community in London, Ontario, growing together in faith, fellowship and purpose.</p>
+        <div className="button-row"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href={site.joinUrl} tone="white" external>Join our community</ButtonLink></div>
       </div>
       <a className="hero-scroll" href="#welcome"><ArrowDown />Discover City of Refuge</a>
     </section>
 
-    <section className="event-ribbon" aria-label="Launch weekend details"><div className="container event-ribbon-grid">
-      <div><CalendarDays /><span><small>Launch weekend</small><strong>Oct 31 & Nov 1, 2026</strong></span></div>
+    <section className="event-ribbon" aria-label="Next in-person gathering"><div className="container event-ribbon-grid">
+      <div><CalendarDays /><span><small>Our next in-person gathering</small><strong>Sunday, November 15, 2026</strong></span></div>
       <div><MapPin /><span><small>London, Ontario</small><strong>{site.venue}</strong></span></div>
-      <ButtonLink href="/events" tone="outline">View event details</ButtonLink>
+      <ButtonLink href="/visit" tone="outline">Plan your visit</ButtonLink>
     </div></section>
 
     <section className="section welcome-section" id="welcome"><div className="container split-layout">
-      <div className="portrait-media"><Image src="/about-community.png" alt="Friends sharing a warm moment in the City of Refuge community" fill sizes="(max-width: 800px) 100vw, 45vw" /><span>Faith · People · Families · Community</span></div>
-      <div className="prose-block"><Eyebrow>Welcome home</Eyebrow><h2>A church family for <em>London.</em></h2><p className="large-copy">CAC FITA London City of Refuge is a place to meet Jesus, build genuine relationships and grow in faith—whatever your story or stage of life.</p><p>We are building a welcoming community where the Word of God is lived, prayer is central, worship is wholehearted and every generation can belong.</p><ButtonLink href="/about" tone="navy">Our story</ButtonLink></div>
+      <div className="portrait-media real-photo"><Image src="/church-family.jpg" alt="Members of the City of Refuge church community together in London" fill sizes="(max-width: 800px) 100vw, 45vw" /><span>Faith · People · Families · Community</span></div>
+      <div className="prose-block"><Eyebrow>Welcome home</Eyebrow><h2>A church family for <em>London.</em></h2><p className="large-copy">CAC FITA London City of Refuge is a place to meet Jesus, build genuine relationships and grow in faith—whatever your story or stage of life.</p><p>Our church community is active and growing. The Word of God is lived, prayer is central, worship is wholehearted and every generation is invited to belong.</p><div className="button-row"><ButtonLink href="/about" tone="navy">Our story</ButtonLink><ButtonLink href={site.joinUrl} tone="outline" external>Join City of Refuge</ButtonLink></div></div>
     </div></section>
 
     <section className="section launch-section"><div className="container">
-      <SectionHeading eyebrow="You’re invited" title={<>Join our <em>launch weekend.</em></>} copy="Two days. One family. A brighter tomorrow. Come as you are and experience worship, prayer, biblical teaching and community." />
+      <SectionHeading eyebrow="Gather with us" title={<>Our next in-person <em>gathering.</em></>} copy="We’ll be gathering twice in November as we continue establishing our church community. Beginning in December, we plan to transition into regular weekly Sunday services." />
       <EventSummary />
-      <div className="section-actions"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href="/events" tone="outline">Full event details</ButtonLink></div>
+      <div className="section-actions"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href="/events" tone="outline">See upcoming gatherings</ButtonLink></div>
+    </div></section>
+
+    <section className="community-proof"><div className="container community-proof-grid">
+      <div className="community-proof-copy"><Eyebrow light>We’ve begun</Eyebrow><h2>A real community,<br /><em>growing together.</em></h2><p>Our first gathering marked the beginning of a new church community here in London. Now we are continuing to build a place centred on Christ, genuine relationships, spiritual growth and purpose.</p><ButtonLink href="/visit">Come worship with us</ButtonLink></div>
+      <div className="community-proof-image"><Image src="/community-gathering.jpg" alt="People attending a City of Refuge gathering in London" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
     </div></section>
 
     <section className="movement-section"><div className="container movement-grid">
-      <div className="movement-copy"><Eyebrow light>Our movement</Eyebrow><p className="movement-script">Rooted in Faith</p><h2>Together.</h2><p>More than an event phrase, this is how we want to live: grounded in Christ, strengthened through prayer and growing side by side as one church family.</p><ButtonLink href="/about" tone="white">What we believe</ButtonLink></div>
-      <div className="movement-media"><Image src="/prayer.png" alt="A church community joined together in prayer" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+      <div className="movement-copy"><Eyebrow light>Our movement</Eyebrow><p className="movement-script">Rooted in Faith</p><h2>Together.</h2><p>Grounded in Christ, strengthened through prayer and growing side by side as one church family.</p><ButtonLink href="/about" tone="white">What we believe</ButtonLink></div>
+      <div className="movement-media"><Image src="/worship-leader.jpg" alt="Worship at a City of Refuge gathering" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
     </div></section>
 
-    <section className="section expectations-section"><div className="container"><SectionHeading eyebrow="What to expect" title={<>Come as you are.<br /><em>There is room for you.</em></>} copy="A thoughtful, joyful church experience centred on Jesus and shaped around real life." /><ExpectationGrid /><div className="center-action"><ButtonLink href="/visit" tone="navy">Your first visit</ButtonLink></div></div></section>
+    <section className="section expectations-section"><div className="container"><SectionHeading eyebrow="What you’ll find here" title={<>Come as you are.<br /><em>There is room for you.</em></>} copy="A thoughtful, joyful church experience centred on Jesus and shaped around real life." /><ExpectationGrid /><div className="center-action"><ButtonLink href="/visit" tone="navy">Your first Sunday</ButtonLink></div></div></section>
 
-    <section className="section connect-strip"><div className="container connect-grid"><div><Eyebrow light>Stay connected</Eyebrow><h2>Life together starts with <em>hello.</em></h2><p>Tell us a little about yourself, ask a question, or follow the journey as City of Refuge grows.</p><ButtonLink href="/connect">Connect with us</ButtonLink></div><SocialLinks dark /></div></section>
+    <section className="section connect-strip"><div className="container connect-grid"><div><Eyebrow light>Stay connected</Eyebrow><h2>Life together starts with <em>hello.</em></h2><p>Plan a visit, become part of the community, or follow the journey as City of Refuge grows.</p><div className="button-row"><ButtonLink href="/connect">Connect with us</ButtonLink><ButtonLink href={site.joinUrl} tone="white" external>Join our community</ButtonLink></div></div><SocialLinks dark /></div></section>
 
     <section className="parent-band"><div className="container parent-band-inner"><Image src="/cac-logo.png" alt="Christ Apostolic Church logo" width={357} height={298} /><div><Eyebrow>Our family</Eyebrow><h2>Christ Apostolic Church<br /><em>First in the Americas.</em></h2><p>CAC FITA London City of Refuge is part of a wider Christ-centred church family serving communities across the Americas.</p></div><ButtonLink href={site.parentUrl} tone="outline" external>Visit parent church</ButtonLink></div></section>
   </main></SiteFrame>;

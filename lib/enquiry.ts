@@ -2,12 +2,11 @@ export const FORM_SOURCES = {
   ads: "Ads",
   connect: "Connect",
   visit: "Visit",
-  rsvp: "Event RSVP",
 } as const;
 
 export type FormMode = keyof typeof FORM_SOURCES;
 
-export const INTERESTED_DAYS = ["Saturday", "Sunday", "Both Days", "I’d just like more information"] as const;
+export const INTERESTED_DAYS = ["Sunday, November 15", "Sunday, November 29", "A future Sunday", "I’d just like more information"] as const;
 export const CONNECT_DESCRIPTIONS = [
   "I’m looking for a church",
   "I’d like to attend an upcoming program",
@@ -18,7 +17,7 @@ export const CONNECT_DESCRIPTIONS = [
   "Other",
 ] as const;
 
-const DAY_MODES = new Set<FormMode>(["ads", "visit", "rsvp"]);
+const DAY_MODES = new Set<FormMode>(["ads", "visit"]);
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 
 export type Enquiry = {

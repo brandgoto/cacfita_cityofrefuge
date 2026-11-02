@@ -51,28 +51,6 @@ export function SiteJsonLd() {
             name: "Ontario",
           },
         },
-        event: site.events.map((event) => ({
-          "@type": "Event",
-          name: `${site.shortName} Launch Weekend — ${event.day}`,
-          description: `${site.eventTheme}. Join CAC FITA London City of Refuge for launch weekend at ${site.venue}.`,
-          startDate: event.day === "Saturday" ? "2026-10-31T12:00:00-04:00" : "2026-11-01T11:00:00-04:00",
-          eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-          eventStatus: "https://schema.org/EventScheduled",
-          location: {
-            "@type": "Place",
-            name: site.venue,
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "864 Exeter Road",
-              addressLocality: "London",
-              addressRegion: "ON",
-              postalCode: "N6E 1L5",
-              addressCountry: "CA",
-            },
-          },
-          organizer: { "@id": `${site.domain}/#organization` },
-          image: `${site.domain}/homepage-hero.png`,
-        })),
       },
       {
         "@type": "WebSite",

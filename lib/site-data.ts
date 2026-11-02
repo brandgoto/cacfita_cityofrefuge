@@ -6,21 +6,20 @@ export const site = {
   parent: "Christ Apostolic Church — First in the Americas",
   parentUrl: "https://cacfirstintheamericas.org/",
   movement: "Rooted in Faith Together",
-  eventTheme: "The Gospel: God’s Message to All Nations",
-  scripture: "Matthew 28:19",
+  joinUrl: "https://cityofrefuge.pewly.app/join",
   venue: "Courtyard by Marriott London",
   addressLines: ["864 Exeter Road", "London, Ontario, Canada", "N6E 1L5"],
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=864+Exeter+Road+London+Ontario+N6E+1L5",
-  events: [
-    { day: "Saturday", date: "October 31, 2026", shortDate: "October 31", time: "12:00 Noon" },
-    { day: "Sunday", date: "November 1, 2026", shortDate: "November 1", time: "11:00 AM" },
+  gatherings: [
+    { day: "Sunday", date: "November 15, 2026", shortDate: "November 15" },
+    { day: "Sunday", date: "November 29, 2026", shortDate: "November 29" },
   ],
 } as const;
 
 export const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/cacfitacityofrefuge" },
+  { label: "Instagram", href: "https://www.instagram.com/cacfitacityofrefuge/" },
   { label: "Facebook", href: "#", placeholder: "FACEBOOK_URL" },
-  { label: "TikTok", href: "#", placeholder: "TIKTOK_URL" },
+  { label: "TikTok", href: "https://www.tiktok.com/@cacfitacityofrefuge" },
   { label: "YouTube", href: "#", placeholder: "YOUTUBE_URL" },
   { label: "WhatsApp", href: "#", placeholder: "WHATSAPP_URL" },
 ] as const;

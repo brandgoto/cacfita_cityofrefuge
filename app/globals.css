@@ -398,3 +398,63 @@ h2 em,h1 em { color:var(--gold); font-weight:400; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+
+/* established church update */
+.home-hero .home-hero-statement { max-width:930px; margin:0 0 28px; font-size:clamp(3.4rem,6.7vw,7.1rem); line-height:.92; }
+.home-hero .home-hero-statement span { display:inline; color:var(--gold); font-family:Georgia,"Times New Roman",serif; font-size:1em; font-weight:500; letter-spacing:-.045em; line-height:inherit; text-transform:none; }
+.real-photo img { object-position:center 28%; }
+.community-proof { padding:110px 0; overflow:hidden; background:#123842; color:white; }
+.community-proof-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:90px; align-items:center; }
+.community-proof-copy h2 { margin-bottom:28px; }
+.community-proof-copy > p:not(.eyebrow) { color:#d7e2e1; }
+.community-proof-copy .button { margin-top:18px; }
+.community-proof-image { position:relative; min-height:560px; overflow:hidden; }
+.community-proof-image img { object-fit:cover; object-position:center; }
+.visit-card em { margin-top:5px; color:#d6bd73; font-size:.78rem; font-style:normal; }
+.visit-cta p { width:min(700px,100%); margin:0 auto 28px; color:#bdc9d1; }
+.gathering-recap { background:white; }
+.recap-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:95px; align-items:center; }
+.recap-photo { position:relative; min-height:600px; overflow:hidden; background:var(--navy); }
+.recap-photo img { object-fit:cover; object-position:center 24%; }
+.recap-grid h2 { margin-bottom:28px; }
+.recap-grid > div:last-child > p:not(.event-label) { color:var(--muted); }
+.ads-lead { margin-bottom:10px!important; color:white!important; font-family:Georgia,serif; font-size:clamp(1.45rem,2.5vw,2.15rem)!important; }
+.ads-pillars-line { color:#f5cf6d!important; font-size:.78rem!important; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+.ads-next-micro { display:block; margin-top:18px; color:#cbd6dd; font-size:.74rem; letter-spacing:.04em; }
+.ads-proof { background:#fff; }
+.ads-proof-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:80px; align-items:center; }
+.ads-proof-copy h2 { margin-bottom:28px; }
+.ads-proof-copy > p:not(.event-label) { color:var(--muted); }
+.ads-proof-copy .button { margin-top:17px; }
+.ads-proof-photos { display:grid; grid-template-columns:1fr 1fr; gap:14px; min-height:610px; }
+.ads-proof-photos > div { position:relative; overflow:hidden; }
+.ads-proof-photos img { object-fit:cover; }
+.ads-proof-photos > div:first-child img { object-position:center 25%; }
+.ads-proof-photos > div:last-child { margin-top:58px; }
+.ads-proof-photos > div:last-child img { object-position:center 25%; }
+.ads-pillars { background:#eef1ea; }
+.ads-pillar-grid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid #cfd5c9; border-left:1px solid #cfd5c9; }
+.ads-pillar-grid article { min-height:270px; padding:32px; border-right:1px solid #cfd5c9; border-bottom:1px solid #cfd5c9; background:rgb(255 255 255 / 52%); }
+.ads-pillar-grid svg { color:#8b6508; }
+.ads-pillar-grid h3 { margin:42px 0 10px; font-family:Georgia,serif; font-size:1.55rem; font-weight:500; }
+.ads-pillar-grid p { margin:0; color:var(--muted); font-size:.88rem; }
+.ads-join-link { display:grid; gap:12px; margin-top:36px; padding-top:27px; border-top:1px solid var(--line); }
+.ads-join-link > span { color:#5c6b76; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.ads-join-link .button { justify-self:start; color:var(--navy); }
+
+@media (max-width:980px) {
+  .community-proof-grid,.recap-grid,.ads-proof-grid { grid-template-columns:1fr; gap:52px; }
+  .community-proof-image { min-height:520px; }
+  .ads-pillar-grid { grid-template-columns:1fr 1fr; }
+}
+
+@media (max-width:680px) {
+  .home-hero .home-hero-statement { font-size:clamp(3.15rem,15vw,5rem); line-height:.95; }
+  .community-proof { padding:76px 0; }
+  .community-proof-image { min-height:410px; }
+  .recap-photo { min-height:500px; }
+  .ads-proof-photos { min-height:660px; }
+  .ads-proof-photos > div:last-child { margin-top:35px; }
+  .ads-pillar-grid { grid-template-columns:1fr; }
+  .ads-pillar-grid article { min-height:220px; }
+}

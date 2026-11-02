@@ -2,27 +2,40 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Check, Clock3, MapPin } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, HeartHandshake, MapPin, Music, Sprout } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
-import { EventSummary, Eyebrow } from "@/components/site-shell";
+import { ButtonLink, Eyebrow } from "@/components/site-shell";
 import { site } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "You’re Invited to Launch Weekend",
-  description: "You’re invited to CAC FITA London City of Refuge launch weekend — October 31 at 12:00 Noon and November 1 at 11:00 AM at Courtyard by Marriott London.",
+  title: "Looking for a Church in London?",
+  description: "Looking for a church in London, Ontario? There’s a place for you at CAC FITA London City of Refuge. Plan your visit and discover worship, faith and genuine community.",
   alternates: { canonical: "/ads" },
   openGraph: {
-    title: "You’re Invited | City of Refuge Launch Weekend",
-    description: "A place to belong. A faith to grow. Join us October 31 & November 1, 2026 in London, Ontario.",
+    title: "Looking for a Church in London? | City of Refuge",
+    description: "There’s a place for you at City of Refuge. Plan your visit to our next in-person gathering.",
     url: "/ads",
-    images: [{ url: "/ads-hero.png", alt: "Friends warmly welcoming one another at church" }],
+    images: [{ url: "/ads-hero.png", alt: "A welcoming church community in London, Ontario" }],
   },
 };
 
+const pillars = [
+  { icon: Music, title: "Worship", copy: "Christ-centred worship and prayer." },
+  { icon: BookOpen, title: "The Word", copy: "Biblical teaching that strengthens faith and everyday Christian living." },
+  { icon: HeartHandshake, title: "Community", copy: "A place to build genuine relationships and walk with others." },
+  { icon: Sprout, title: "Growth", copy: "Opportunities to grow spiritually, serve and become part of what God is building." },
+];
+
 export default function AdsPage() { return <main className="ads-page">
-  <header className="ads-header"><Link href="/" aria-label="City of Refuge home"><Image src="/cac-logo.png" alt="Christ Apostolic Church" width={357} height={298} /><span><strong>CAC FITA London</strong><small>City of Refuge</small></span></Link><a href="#interest">Save my place <ArrowRight /></a></header>
-  <section className="ads-hero"><Image src="/ads-hero.png" alt="Friends warmly welcoming one another at church" fill priority sizes="100vw" /><div className="ads-shade" /><div className="ads-hero-copy"><Eyebrow light>London, Ontario · Launch weekend</Eyebrow><h1>A place to belong.<br /><em>A faith to grow.</em></h1><p>Come experience worship, prayer, the Word and a welcoming new church family in London.</p><a className="button button-gold" href="#interest">I’m interested <ArrowRight /></a></div></section>
-  <section className="ads-event"><div className="ads-container"><EventSummary compact /><ul><li><Check />Come as you are</li><li><Check />Bring your family and friends</li><li><Check />Light refreshments both days</li></ul></div></section>
-  <section className="ads-form-section" id="interest"><div className="ads-container ads-form-grid"><div><p className="event-label">Take the next step</p><h2>Let us know you’re <em>interested.</em></h2><p>It takes less than a minute. We’ll send you the essential event details and help make your visit easy.</p><div className="ads-facts"><div><Clock3 /><span><strong>Oct 31 · 12 Noon</strong><small>Nov 1 · 11:00 AM</small></span></div><div><MapPin /><span><strong>{site.venue}</strong><small>864 Exeter Road, London</small></span></div></div></div><div className="form-panel"><h2>Save your place</h2><p>No ticket required. This simply helps us welcome you well.</p><Suspense fallback={<p>Loading form…</p>}><LeadForm mode="ads" /></Suspense></div></div></section>
+  <header className="ads-header"><Link href="/" aria-label="City of Refuge home"><Image src="/cac-logo.png" alt="Christ Apostolic Church" width={357} height={298} /><span><strong>CAC FITA London</strong><small>City of Refuge</small></span></Link><a href="#interest">Plan your visit <ArrowRight /></a></header>
+
+  <section className="ads-hero"><Image src="/ads-hero.png" alt="A welcoming church community in London, Ontario" fill priority sizes="100vw" /><div className="ads-shade" /><div className="ads-hero-copy"><Eyebrow light>London, Ontario</Eyebrow><h1>Looking for a church<br /><em>in London?</em></h1><p className="ads-lead">There’s a place for you at City of Refuge.</p><p className="ads-pillars-line">Worship. Community. Faith. Growth.</p><a className="button button-gold" href="#interest">Plan your visit <ArrowRight /></a><small className="ads-next-micro">Our next in-person gathering is Sunday, November 15.</small></div></section>
+
+  <section className="section ads-proof"><div className="ads-container ads-proof-grid"><div className="ads-proof-copy"><p className="event-label">An active church community</p><h2>We’ve begun.<br /><em>And there’s still room for you.</em></h2><p>Our first gathering marked the beginning of a new church community here in London. Now we’re continuing to build a place centred on Christ, genuine relationships, spiritual growth and purpose.</p><ButtonLink href="#interest" tone="navy">I’d like to visit</ButtonLink></div><div className="ads-proof-photos"><div><Image src="/worship-leader.jpg" alt="Worship during a City of Refuge gathering" fill sizes="(max-width: 800px) 100vw, 25vw" /></div><div><Image src="/church-family.jpg" alt="Members of the City of Refuge community together" fill sizes="(max-width: 800px) 100vw, 25vw" /></div></div></div></section>
+
+  <section className="section ads-pillars"><div className="ads-container"><div className="event-feature-head"><div><p className="event-label">What you’ll find here</p><h2>Faith that grows<br /><em>in community.</em></h2></div><p>A welcoming environment for people exploring faith, returning to church, new to London or looking for a church home.</p></div><div className="ads-pillar-grid">{pillars.map(({ icon: Icon, title, copy }) => <article key={title}><Icon /><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
+
+  <section className="ads-form-section" id="interest"><div className="ads-container ads-form-grid"><div><p className="event-label">Join us in person</p><h2>Sunday,<br /><em>November 15, 2026.</em></h2><p>We’d love to welcome you. Service time will be announced shortly.</p><div className="ads-facts"><div><CalendarDays /><span><strong>Next gathering</strong><small>Sunday, November 15, 2026</small></span></div><div><MapPin /><span><strong>{site.venue}</strong><small>864 Exeter Road, London, Ontario</small></span></div></div><div className="ads-join-link"><span>Ready to become part of the church?</span><ButtonLink href={site.joinUrl} tone="outline" external>Join our community</ButtonLink></div></div><div className="form-panel"><h2>Plan your visit</h2><p>Share your details and we’ll help make your first Sunday easy.</p><Suspense fallback={<p>Loading form…</p>}><LeadForm mode="ads" /></Suspense></div></div></section>
+
   <footer className="ads-footer"><Image src="/cac-logo.png" alt="" width={357} height={298} /><p>CAC FITA London City of Refuge</p><span>Rooted in Faith Together</span></footer>
 </main>; }

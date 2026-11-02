@@ -6,7 +6,7 @@ import "./globals.css";
 
 const titleDefault = "CAC FITA London City of Refuge | Church in London, Ontario";
 const description =
-  "CAC FITA London City of Refuge is a Christ-centred church community in London, Ontario. Join us for worship, prayer, biblical teaching and community—launch weekend October 31 & November 1, 2026.";
+  "CAC FITA London City of Refuge is a Christ-centred church community in London, Ontario. Join us for worship, biblical teaching, prayer and genuine community.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     "Pentecostal church London Ontario",
     "African church London Ontario",
     "Church community London Ontario",
-    "Launch weekend church London",
     "Courtyard by Marriott London church",
   ],
   alternates: { canonical: "/" },

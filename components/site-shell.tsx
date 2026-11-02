@@ -108,5 +108,5 @@ export function SocialLinks({ dark = false }: { dark?: boolean }) {
 }
 
 export function EventSummary({ compact = false }: { compact?: boolean }) {
-  return <div className={`event-summary ${compact ? "event-summary-compact" : ""}`}><div className="event-theme"><small>{site.movement}</small><h2>{site.eventTheme}</h2><p>{site.scripture}</p></div><div className="event-times">{site.events.map((event) => <div key={event.day}><span>{event.day}</span><strong>{event.shortDate}</strong><em>{event.time}</em></div>)}</div><div className="event-location"><small>Location</small><strong>{site.venue}</strong><span>{site.addressLines.join(" · ")}</span><p>Light refreshments will be served on both days.</p></div></div>;
+  return <div className={`event-summary ${compact ? "event-summary-compact" : ""}`}><div className="event-theme"><small>Our next in-person gathering</small><h2>Sunday, November 15</h2><p>We’d love to welcome you.</p></div><div className="event-times">{site.gatherings.map((gathering) => <div key={gathering.date}><span>{gathering.day}</span><strong>{gathering.shortDate}</strong><em>Time to be announced</em></div>)}</div><div className="event-location"><small>Location</small><strong>{site.venue}</strong><span>{site.addressLines.join(" · ")}</span><p>Service time will be announced shortly.</p></div></div>;
 }

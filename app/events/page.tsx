@@ -1,34 +1,35 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { CalendarDays, Clock3, Coffee, MapPin } from "lucide-react";
-import { LeadForm } from "@/components/lead-form";
+import Image from "next/image";
+import { CalendarDays, Clock3, MapPin } from "lucide-react";
 import { ButtonLink, EventSummary, PageHero, SiteFrame } from "@/components/site-shell";
 import { site } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Events & Launch Weekend",
-  description: "Join CAC FITA London City of Refuge for launch weekend on October 31 and November 1, 2026 at Courtyard by Marriott London. Worship, prayer, the Word and community.",
+  title: "Events & Gatherings",
+  description: "Discover upcoming Sunday gatherings and community events at CAC FITA London City of Refuge in London, Ontario.",
   alternates: { canonical: "/events" },
   openGraph: {
-    title: "Launch Weekend | CAC FITA London City of Refuge",
-    description: "Two welcoming gatherings — October 31 at 12:00 Noon and November 1 at 11:00 AM — at Courtyard by Marriott London.",
+    title: "Events & Gatherings | CAC FITA London City of Refuge",
+    description: "Join City of Refuge for worship, prayer, biblical teaching and community in London, Ontario.",
     url: "/events",
-    images: [{ url: "/events-hero.png", alt: "Launch weekend at City of Refuge" }],
+    images: [{ url: "/events-hero.png", alt: "Gather with City of Refuge in London" }],
   },
 };
 
 export default function EventsPage() { return <SiteFrame><main>
-  <PageHero eyebrow="Gather with us" title={<>Faith grows<br /><em>in community.</em></>} copy="Discover what’s happening at City of Refuge and make plans to join us." image="/events-hero.png"><ButtonLink href="#launch">Launch weekend</ButtonLink><ButtonLink href="/visit" tone="white">Plan your visit</ButtonLink></PageHero>
-  <section className="section" id="launch"><div className="container"><div className="event-feature-head"><div><p className="event-label">Featured event · 2026</p><h2>Launch <em>weekend.</em></h2></div><p>Two welcoming gatherings created for worship, prayer, the Word and genuine connection. Attend one day or join us for both.</p></div><EventSummary />
-    <div className="event-detail-grid">
-      <article><CalendarDays /><small>Dates</small><strong>October 31 & November 1</strong><p>Saturday and Sunday</p></article>
-      <article><Clock3 /><small>Times</small><strong>12 Noon & 11:00 AM</strong><p>Doors open before each gathering</p></article>
-      <article><MapPin /><small>Venue</small><strong>{site.venue}</strong><p>{site.addressLines.join(", ")}</p></article>
-      <article><Coffee /><small>Hospitality</small><strong>Stay and connect</strong><p>Light refreshments served both days</p></article>
+  <PageHero eyebrow="Gather with us" title={<>Faith grows<br /><em>in community.</em></>} copy="Discover what’s happening at City of Refuge and make plans to worship with us in London." image="/events-hero.png"><ButtonLink href="#upcoming">Upcoming gatherings</ButtonLink><ButtonLink href="/visit" tone="white">Plan your visit</ButtonLink></PageHero>
+
+  <section className="section" id="upcoming"><div className="container"><div className="event-feature-head"><div><p className="event-label">November 2026</p><h2>Upcoming Sunday<br /><em>gatherings.</em></h2></div><p>We’ll be gathering twice in November as we continue establishing our church community. Beginning in December, we plan to transition into regular weekly Sunday services.</p></div><EventSummary />
+    <div className="event-detail-grid upcoming-detail-grid">
+      <article><CalendarDays /><small>Next gathering</small><strong>Sunday, November 15, 2026</strong><p>Service time will be announced shortly.</p></article>
+      <article><CalendarDays /><small>Following gathering</small><strong>Sunday, November 29, 2026</strong><p>Service time will be announced shortly.</p></article>
+      <article><MapPin /><small>Venue</small><strong>{site.venue}</strong><p>864 Exeter Road, London, Ontario</p></article>
+      <article><Clock3 /><small>Service times</small><strong>To be confirmed</strong><p>We’ll share confirmed times as soon as they are available.</p></article>
     </div>
-    <div className="section-actions"><ButtonLink href="#rsvp">RSVP for launch weekend</ButtonLink><ButtonLink href="/visit" tone="outline">Plan your visit</ButtonLink><ButtonLink href={site.directionsUrl} tone="outline" external>Get directions</ButtonLink></div>
+    <div className="section-actions"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href={site.joinUrl} tone="outline" external>Join our community</ButtonLink><ButtonLink href={site.directionsUrl} tone="outline" external>Get directions</ButtonLink></div>
   </div></section>
-  <section className="section schedule-section"><div className="container schedule-grid"><div><p className="event-label">Saturday · October 31</p><h2>Opening gathering</h2><p>We begin at <strong>12:00 Noon</strong> with worship, prayer, the Word and a warm welcome into our new church community.</p></div><div><p className="event-label">Sunday · November 1</p><h2>Sunday worship</h2><p>Join us at <strong>11:00 AM</strong> as we continue launch weekend together and look ahead to all God will build in London.</p></div></div></section>
-  <section className="section connect-page" id="rsvp"><div className="container form-layout"><div className="form-intro"><p className="event-label">Launch weekend</p><h2>Save your <em>place.</em></h2><p>Let us know which day you plan to join. No ticket is required — this simply helps us welcome you well.</p></div><div className="form-panel"><h2>Event RSVP</h2><p>Required fields are marked with an asterisk.</p><Suspense fallback={<p>Loading form…</p>}><LeadForm mode="rsvp" /></Suspense></div></div></section>
-  <section className="section future-events"><div className="container"><div className="future-card"><span>What’s next</span><h2>More gatherings are coming.</h2><p>New worship services, prayer gatherings and community moments will be added here as dates are confirmed.</p><ButtonLink href="/connect" tone="navy">Get event updates</ButtonLink></div><div className="past-card"><span>Past events</span><p>Our event archive will grow here as the City of Refuge story unfolds.</p></div></div></section>
+
+  <section className="section schedule-section"><div className="container schedule-grid"><div><p className="event-label">Sunday · November 15</p><h2>In-person gathering</h2><p>Come for Christ-centred worship, prayer, biblical teaching and genuine community. <strong>Service time will be announced shortly.</strong></p></div><div><p className="event-label">Sunday · November 29</p><h2>In-person gathering</h2><p>Join us again as we continue growing together and preparing for weekly Sunday services in December. <strong>Service time will be announced shortly.</strong></p></div></div></section>
+
+  <section className="section gathering-recap"><div className="container recap-grid"><div className="recap-photo"><Image src="/pastor-speaking.jpg" alt="A pastor speaking at the first City of Refuge gathering" fill sizes="(max-width: 800px) 100vw, 45vw" /></div><div><p className="event-label">Where it began</p><h2>Our first gathering marked <em>a new chapter.</em></h2><p>City of Refuge officially began with worship, the Word and community in London. We are grateful for that beginning—and even more expectant about the people and stories still to come.</p><ButtonLink href="/about" tone="navy">Discover our story</ButtonLink></div></div></section>
 </main></SiteFrame>; }

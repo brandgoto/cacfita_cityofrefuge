@@ -6,13 +6,12 @@ import { ArrowRight } from "lucide-react";
 import { trackLead } from "@/components/tracking";
 import { CONNECT_DESCRIPTIONS, INTERESTED_DAYS, type FormMode } from "@/lib/enquiry";
 
-const DAY_MODES = new Set<FormMode>(["ads", "visit", "rsvp"]);
+const DAY_MODES = new Set<FormMode>(["ads", "visit"]);
 
 const submitLabel: Record<FormMode, string> = {
-  ads: "I’m interested",
+  ads: "I’d like to visit",
   connect: "Stay connected",
   visit: "Let us know you’re coming",
-  rsvp: "Save my place",
 };
 
 export function LeadForm({ mode }: { mode: FormMode }) {
@@ -52,7 +51,7 @@ export function LeadForm({ mode }: { mode: FormMode }) {
       </div>
       {asksForDay ? (
         <>
-          <label className="field-full">Which day are you interested in? *<select name="interested_day" required defaultValue=""><option value="" disabled>Select one</option>{INTERESTED_DAYS.map((option) => <option key={option}>{option}</option>)}</select></label>
+          <label className="field-full">Which gathering are you interested in? *<select name="interested_day" required defaultValue=""><option value="" disabled>Select one</option>{INTERESTED_DAYS.map((option) => <option key={option}>{option}</option>)}</select></label>
           <label className="field-full">Number of guests <span>Optional</span><input name="guests" type="number" min="0" max="20" inputMode="numeric" /></label>
         </>
       ) : (

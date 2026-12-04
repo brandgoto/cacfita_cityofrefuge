@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink, PageHero, SiteFrame } from "@/components/site-shell";
-import { christmasCarol, gatheringTimePending, nextGathering, site } from "@/lib/site-data";
+import { christmasCarol, nextGathering, site } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Events & Gatherings",
@@ -31,7 +31,7 @@ export default function EventsPage() { return <SiteFrame><main>
           <p>Worship with Pastor Dr. Oluwagbemiga Famojuro, DCC Superintendent, and Pastor Damilare Oyewusi, Associate Pastor.</p>
         </article>
         <article id={christmasCarol.id}>
-          <p className="event-label"><time dateTime={christmasCarol.isoDate}>{christmasCarol.day}, {christmasCarol.date}</time> · {gatheringTimePending}</p>
+          <p className="event-label"><time dateTime={christmasCarol.isoDate}>{christmasCarol.day}, {christmasCarol.date}</time> · {christmasCarol.time}</p>
           <h3>{christmasCarol.title}</h3>
           <p>Celebrate Christmas at City of Refuge with carols and a community food giveaway.</p>
         </article>

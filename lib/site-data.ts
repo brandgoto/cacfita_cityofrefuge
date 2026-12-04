@@ -12,7 +12,7 @@ export const site = {
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=864+Exeter+Road+London+Ontario+N6E+1L5",
   gatherings: [
     { id: "special-sunday", title: "Special Sunday Service", day: "Sunday", date: "December 13, 2026", shortDate: "December 13", isoDate: "2026-12-13", time: "11:00 AM" },
-    { id: "christmas-carol", title: "Christmas Carol & Community Food Giveaway", day: "Sunday", date: "December 20, 2026", shortDate: "December 20", isoDate: "2026-12-20", time: null },
+    { id: "christmas-carol", title: "Christmas Carol & Community Food Giveaway", day: "Sunday", date: "December 20, 2026", shortDate: "December 20", isoDate: "2026-12-20", time: "10:00 AM" },
   ],
 } as const;
 

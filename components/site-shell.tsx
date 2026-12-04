@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, CalendarDays, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { SocialBrandIcon } from "@/components/social-icons";
-import { expectations, site, socialLinks } from "@/lib/site-data";
+import { expectations, gatheringTimePending, site, socialLinks } from "@/lib/site-data";
 
 const nav = [["Home", "/"], ["About", "/about"], ["Events", "/events"], ["Gallery", "/gallery"], ["Visit", "/visit"], ["Connect", "/connect"]] as const;
 
@@ -118,35 +118,39 @@ export function ExpectationGrid() { return <div className="feature-grid">{expect
 export function SocialLinks({ dark = false }: { dark?: boolean }) {
   return (
     <div className={`social-links ${dark ? "social-links-dark" : ""}`}>
-      {socialLinks.map((item) => {
-        const isLive = item.href !== "#";
-        if (isLive) {
-          return (
-            <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.label} (opens in a new tab)`}>
-              <span>{item.label}</span>
-              <small>Follow us</small>
-              <ArrowRight />
-            </a>
-          );
-        }
-        return (
-          <a
-            key={item.label}
-            href={item.href}
-            onClick={(event) => event.preventDefault()}
-            data-placeholder={"placeholder" in item ? item.placeholder : undefined}
-            aria-label={`${item.label} link coming soon`}
-          >
-            <span>{item.label}</span>
-            <small>Link coming soon</small>
-            <ArrowRight />
-          </a>
-        );
-      })}
+      {socialLinks.filter((item) => item.href !== "#").map((item) => (
+        <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.label} (opens in a new tab)`}>
+          <span>{item.label}</span>
+          <small>{item.label === "WhatsApp" ? "Join the conversation" : "Follow us"}</small>
+          <SocialBrandIcon label={item.label} />
+        </a>
+      ))}
     </div>
   );
 }
 
-export function EventSummary({ compact = false }: { compact?: boolean }) {
-  return <div className={`event-summary ${compact ? "event-summary-compact" : ""}`}><div className="event-theme"><small>Our next in-person gathering</small><h2>Sunday, November 15</h2><p>We’d love to welcome you.</p></div><div className="event-times">{site.gatherings.map((gathering) => <div key={gathering.date}><span>{gathering.day}</span><strong>{gathering.shortDate}</strong><em>Time to be announced</em></div>)}</div><div className="event-location"><small>Location</small><strong>{site.venue}</strong><span>{site.addressLines.join(" · ")}</span><p>Service time will be announced shortly.</p></div></div>;
+export function EventSummary() {
+  return (
+    <div className="event-summary">
+      <div className="event-theme">
+        <small>December 2026</small>
+        <h2>Gather with us</h2>
+        <p>Everyone is welcome.</p>
+      </div>
+      <div className="event-times">
+        {site.gatherings.map((gathering) => (
+          <div key={gathering.id}>
+            <span>{gathering.title}</span>
+            <strong><time dateTime={gathering.isoDate}>{gathering.day}, {gathering.shortDate}</time></strong>
+            <em>{gathering.time ?? gatheringTimePending}</em>
+          </div>
+        ))}
+      </div>
+      <div className="event-location">
+        <small>Both events take place at</small>
+        <strong>{site.venue}</strong>
+        <span>{site.addressLines.join(" · ")}</span>
+      </div>
+    </div>
+  );
 }

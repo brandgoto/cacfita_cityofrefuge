@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowDown, CalendarDays, MapPin } from "lucide-react";
 import { ButtonLink, EventSummary, ExpectationGrid, Eyebrow, SectionHeading, SiteFrame, SocialLinks } from "@/components/site-shell";
 import { galleryHighlights } from "@/lib/gallery-data";
-import { site } from "@/lib/site-data";
+import { nextGathering, site } from "@/lib/site-data";
 
 export default function HomePage() {
   return <SiteFrame><main>
@@ -20,7 +20,7 @@ export default function HomePage() {
     </section>
 
     <section className="event-ribbon" aria-label="Next in-person gathering"><div className="container event-ribbon-grid">
-      <div><CalendarDays /><span><small>Our next in-person gathering</small><strong>Sunday, November 15, 2026</strong></span></div>
+      <div><CalendarDays /><span><small>Our next in-person gathering</small><strong>{nextGathering.day}, {nextGathering.date} · {nextGathering.time}</strong></span></div>
       <div><MapPin /><span><small>London, Ontario</small><strong>{site.venue}</strong></span></div>
       <ButtonLink href="/visit" tone="outline">Plan your visit</ButtonLink>
     </div></section>
@@ -31,9 +31,9 @@ export default function HomePage() {
     </div></section>
 
     <section className="section launch-section"><div className="container">
-      <SectionHeading eyebrow="Gather with us" title={<>Our next in-person <em>gathering.</em></>} copy="We’ll be gathering twice in November as we continue establishing our church community. Beginning in December, we plan to transition into regular weekly Sunday services." />
+      <SectionHeading eyebrow="Gather with us" title={<>December at <em>City of Refuge.</em></>} copy="Join us for a Special Sunday Service and come celebrate Christmas with carols and a community food giveaway." />
       <EventSummary />
-      <div className="section-actions"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href="/events" tone="outline">See upcoming gatherings</ButtonLink></div>
+      <div className="section-actions"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href="/events#christmas-carol" tone="outline">Christmas Carol details</ButtonLink></div>
     </div></section>
 
     <section className="community-proof"><div className="container community-proof-grid">

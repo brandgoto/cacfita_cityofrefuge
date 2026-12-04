@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { BookOpen, Clock3, Heart, MapPin, Shirt, Users } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { ButtonLink, PageHero, SiteFrame } from "@/components/site-shell";
-import { site } from "@/lib/site-data";
+import { nextGathering, site } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Plan Your Visit",
@@ -27,7 +28,7 @@ const expectations = [
 export default function VisitPage() { return <SiteFrame><main>
   <PageHero eyebrow="Plan your visit" title={<>Your first Sunday<br /><em>starts here.</em></>} copy="Whether you’re looking for a church home, exploring faith, or simply looking for a community to worship with, you’re welcome at City of Refuge." image="/gallery/img-1770.jpg"><ButtonLink href="#coming">Let us know you’re coming</ButtonLink><ButtonLink href={site.directionsUrl} tone="white" external>Get directions</ButtonLink></PageHero>
 
-  <section className="section visit-details" id="details"><div className="container visit-layout"><div><p className="event-label">Our next in-person gathering</p><h2>Sunday,<br /><em>November 15.</em></h2><p className="large-copy">We’d love to welcome you at Courtyard by Marriott London.</p><p>Service time will be announced shortly. Share your details below and we’ll keep you informed.</p><ButtonLink href="#coming" tone="navy">Let us know you’re coming</ButtonLink></div><div className="visit-card"><div><Clock3 /><span><small>Next gathering</small><strong>Sunday, November 15, 2026</strong><em>Service time will be announced shortly.</em></span></div><div><MapPin /><span><small>{site.venue}</small><strong>864 Exeter Road, London, Ontario</strong></span></div><ButtonLink href={site.directionsUrl} external>Open in Google Maps</ButtonLink></div></div></section>
+  <section className="section visit-details" id="details"><div className="container visit-layout"><div><p className="event-label">Our next in-person gathering</p><h2>{nextGathering.day},<br /><em>{nextGathering.shortDate}</em></h2><p className="large-copy">We’d love to welcome you at Courtyard by Marriott London.</p><p>Join us for the {nextGathering.title} at {nextGathering.time}.</p><ButtonLink href="#coming" tone="navy">Let us know you’re coming</ButtonLink><p><Link href="/events#christmas-carol" className="underline">Christmas Carol &amp; Community Food Giveaway details</Link></p></div><div className="visit-card"><div><Clock3 /><span><small>Next gathering</small><strong>{nextGathering.day}, {nextGathering.date}</strong><em>{nextGathering.time}</em></span></div><div><MapPin /><span><small>{site.venue}</small><strong>864 Exeter Road, London, Ontario</strong></span></div><ButtonLink href={site.directionsUrl} external>Open in Google Maps</ButtonLink></div></div></section>
 
   <section className="section first-visit"><div className="container"><div className="event-feature-head"><div><p className="event-label">What to expect</p><h2>Come with confidence.<br /><em>There is room for you.</em></h2></div><p>No pressure and no need to have everything figured out. We want your first visit to feel easy.</p></div><div className="visit-question-grid">{expectations.map(({ icon: Icon, title, copy }) => <article key={title}><Icon /><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
 

@@ -1,3 +1,5 @@
+import { site } from "@/lib/site-data";
+
 export const FORM_SOURCES = {
   ads: "Ads",
   connect: "Connect",
@@ -6,7 +8,7 @@ export const FORM_SOURCES = {
 
 export type FormMode = keyof typeof FORM_SOURCES;
 
-export const INTERESTED_DAYS = ["Sunday, November 15", "Sunday, November 29", "A future Sunday", "I’d just like more information"] as const;
+export const INTERESTED_DAYS = [...site.gatherings.map(({ day, shortDate }) => `${day}, ${shortDate}`), "A future Sunday", "I’d just like more information"];
 export const CONNECT_DESCRIPTIONS = [
   "I’m looking for a church",
   "I’d like to attend an upcoming program",
@@ -117,7 +119,7 @@ export function parseEnquiry(input: unknown): ParsedEnquiry {
 
   if (DAY_MODES.has(formType)) {
     const interestedDay = text(data.interested_day);
-    if (!INTERESTED_DAYS.includes(interestedDay as (typeof INTERESTED_DAYS)[number])) return { ok: false };
+    if (!INTERESTED_DAYS.includes(interestedDay)) return { ok: false };
     enquiry.interestedDay = interestedDay;
     const guests = optionalGuests(data.guests);
     if (guests === null) return { ok: false };

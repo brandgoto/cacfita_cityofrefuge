@@ -1,5 +1,5 @@
 import type { Enquiry } from "@/lib/enquiry";
-import { site } from "@/lib/site-data";
+import { gatheringTimePending, site } from "@/lib/site-data";
 
 type SecretName = "RESEND_API_KEY" | "RESEND_FROM_EMAIL" | "CHURCH_NOTIFICATION_EMAIL";
 
@@ -44,8 +44,12 @@ function notificationHtml(enquiry: Enquiry) {
   return `<!DOCTYPE html><html><body style="margin:0;padding:24px;background:#f6f3ee;font-family:Georgia,serif;color:#102033;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;padding:28px;"><tr><td><p style="margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a6a12;">City of Refuge</p><h1 style="margin:0 0 20px;font-size:28px;font-weight:500;">New enquiry</h1><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table></td></tr></table></body></html>`;
 }
 
+function selectedGathering(enquiry: Enquiry) {
+  return site.gatherings.find(({ day, shortDate }) => enquiry.interestedDay === `${day}, ${shortDate}`) ?? site.gatherings[0];
+}
+
 function confirmationText(enquiry: Enquiry) {
-  const nextGathering = site.gatherings[0];
+  const gathering = selectedGathering(enquiry);
   return [
     `Hello ${enquiry.firstName},`,
     "",
@@ -53,10 +57,10 @@ function confirmationText(enquiry: Enquiry) {
     "",
     "We’re looking forward to welcoming you.",
     "",
-    "Next In-Person Gathering",
+    gathering.title,
     "",
-    `${nextGathering.day}, ${nextGathering.date}`,
-    "Service time will be announced shortly.",
+    `${gathering.day}, ${gathering.date}`,
+    gathering.time ?? gatheringTimePending,
     "",
     "Venue:",
     site.venue,
@@ -71,8 +75,8 @@ function confirmationText(enquiry: Enquiry) {
 }
 
 function confirmationHtml(enquiry: Enquiry) {
-  const nextGathering = site.gatherings[0];
-  return `<!DOCTYPE html><html><body style="margin:0;padding:24px 16px;background:#f6f3ee;font-family:Georgia,serif;color:#102033;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;"><tr><td style="padding:36px 28px;font-size:17px;line-height:1.55;"><p style="margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8a6a12;">${escapeHtml(site.shortName)}</p><h1 style="margin:0 0 18px;font-size:32px;font-weight:500;line-height:1.15;">We’re looking forward to welcoming you</h1><p style="margin:0 0 16px;">Hello ${escapeHtml(enquiry.firstName)},</p><p style="margin:0 0 16px;">Thank you for connecting with ${escapeHtml(site.name)}.</p><p style="margin:0 0 28px;">We’re looking forward to welcoming you.</p><p style="margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a6a12;">Next In-Person Gathering</p><p style="margin:0 0 24px;"><strong>${escapeHtml(nextGathering.day)}, ${escapeHtml(nextGathering.date)}</strong><br>Service time will be announced shortly.</p><p style="margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a6a12;">Venue</p><p style="margin:0 0 24px;">${escapeHtml(site.venue)}<br>864 Exeter Road<br>London, Ontario<br>N6E 1L5</p><p style="margin:0 0 28px;">We’d love to welcome you.</p><p style="margin:0;color:#5c6b76;">${escapeHtml(site.name)}</p></td></tr></table></body></html>`;
+  const gathering = selectedGathering(enquiry);
+  return `<!DOCTYPE html><html><body style="margin:0;padding:24px 16px;background:#f6f3ee;font-family:Georgia,serif;color:#102033;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;"><tr><td style="padding:36px 28px;font-size:17px;line-height:1.55;"><p style="margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8a6a12;">${escapeHtml(site.shortName)}</p><h1 style="margin:0 0 18px;font-size:32px;font-weight:500;line-height:1.15;">We’re looking forward to welcoming you</h1><p style="margin:0 0 16px;">Hello ${escapeHtml(enquiry.firstName)},</p><p style="margin:0 0 16px;">Thank you for connecting with ${escapeHtml(site.name)}.</p><p style="margin:0 0 28px;">We’re looking forward to welcoming you.</p><p style="margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a6a12;">${escapeHtml(gathering.title)}</p><p style="margin:0 0 24px;"><strong>${escapeHtml(gathering.day)}, ${escapeHtml(gathering.date)}</strong><br>${escapeHtml(gathering.time ?? gatheringTimePending)}</p><p style="margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a6a12;">Venue</p><p style="margin:0 0 24px;">${escapeHtml(site.venue)}<br>864 Exeter Road<br>London, Ontario<br>N6E 1L5</p><p style="margin:0 0 28px;">We’d love to welcome you.</p><p style="margin:0;color:#5c6b76;">${escapeHtml(site.name)}</p></td></tr></table></body></html>`;
 }
 
 async function sendEmail(apiKey: string, from: string, message: { to: string; subject: string; html: string; text: string; replyTo?: string }) {

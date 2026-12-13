@@ -8,7 +8,7 @@ import { useState } from "react";
 import { SocialBrandIcon } from "@/components/social-icons";
 import { expectations, gatheringTimePending, site, socialLinks } from "@/lib/site-data";
 
-const nav = [["Home", "/"], ["About", "/about"], ["Events", "/events"], ["Gallery", "/gallery"], ["Visit", "/visit"], ["Connect", "/connect"]] as const;
+const nav = [["Home", "/"], ["About", "/about"], ["Events", "/events"], ["Order of Service", "/order-of-service"], ["Gallery", "/gallery"], ["Visit", "/visit"], ["Connect", "/connect"]] as const;
 
 export function ButtonLink({ href, children, tone = "gold", external = false }: { href: string; children: React.ReactNode; tone?: "gold" | "navy" | "outline" | "white"; external?: boolean }) {
   return <Link className={`button button-${tone}`} href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{children}<ArrowRight aria-hidden="true" /></Link>;
@@ -17,12 +17,13 @@ export function ButtonLink({ href, children, tone = "gold", external = false }: 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || (href === "/order-of-service" && pathname.startsWith(href + "/"));
   return <header className="site-nav"><div className="nav-inner">
     <Link className="brand-lockup" href="/" aria-label="City of Refuge home"><Image src="/cac-logo.png" alt="" width={357} height={298} priority /><span><small>CAC FITA London</small><strong>City of Refuge</strong></span></Link>
-    <nav className="desktop-links" aria-label="Main navigation">{nav.map(([label, href]) => <Link className={pathname === href ? "active" : ""} key={href} href={href}>{label}</Link>)}</nav>
+    <nav className="desktop-links" aria-label="Main navigation">{nav.map(([label, href]) => <Link className={isActive(href) ? "active" : ""} aria-current={isActive(href) ? "page" : undefined} key={href} href={href}>{label}</Link>)}</nav>
     <ButtonLink href="/visit">Plan your visit</ButtonLink>
     <button className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
-  </div>{open && <nav id="mobile-menu" className="mobile-links" aria-label="Mobile navigation">{nav.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}<ArrowRight /></Link>)}<ButtonLink href="/visit">Plan your visit</ButtonLink></nav>}</header>;
+  </div>{open && <nav id="mobile-menu" className="mobile-links" aria-label="Mobile navigation">{nav.map(([label, href]) => <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined} onClick={() => setOpen(false)}>{label}<ArrowRight /></Link>)}<ButtonLink href="/visit">Plan your visit</ButtonLink></nav>}</header>;
 }
 
 export function Footer() {

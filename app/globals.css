@@ -550,3 +550,79 @@ h2 em,h1 em { color:var(--gold); font-weight:400; }
   .home-gallery-strip a:nth-child(even) { margin-top: 0; }
   .home-gallery-strip a:nth-child(n + 5) { display: none; }
 }
+
+/* Sunday programme */
+.programme { background:var(--cream); }
+.programme-width { max-width:860px; }
+.programme-masthead { background:var(--navy); color:white; padding:clamp(112px,16vw,170px) 0 clamp(40px,7vw,76px); border-bottom:4px solid var(--gold); }
+.programme-masthead img { width:72px; height:auto; background:white; border-radius:50%; padding:5px; }
+.programme-church { margin:16px 0 28px; color:#dbe4ea; }
+.programme-masthead h1 { font-size:clamp(2.6rem,8vw,6rem); line-height:1; margin:0 0 20px; }
+.programme-masthead h1 span { display:block; color:var(--gold); }
+.programme-date { font-size:clamp(1rem,3vw,1.25rem); font-weight:700; }
+.programme-signature { margin:16px 0 0; color:var(--gold); }
+.programme-body { padding-block:clamp(30px,6vw,68px) 80px; }
+.programme-intro,.programme-empty { padding:clamp(20px,5vw,38px); border:1px solid var(--line); background:white; }
+.programme-body h2 { font-size:clamp(1.65rem,5vw,2.7rem); line-height:1.15; margin-bottom:16px; }
+.programme-ministers { margin:20px 0; }
+.programme-ministers h3 { font-weight:700; margin-bottom:8px; }
+.programme-ministers ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr)); gap:12px; padding:0; list-style:none; }
+.programme-intro address { font-style:normal; }
+.programme-intro address span,.programme-ministers li span { display:block; color:var(--muted); }
+.programme-back { display:inline-block; margin-bottom:18px; }
+.programme-back,.programme-empty a { text-decoration:underline; text-underline-offset:4px; }
+.programme-reader { margin-top:26px; }
+.programme-jumps,.programme-controls { display:flex; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+.programme-jumps a,.programme button { display:inline-flex; align-items:center; min-height:44px; padding:7px 12px; border:1px solid var(--line); background:white; font-weight:700; font-size:.9rem; color:var(--ink); }
+.programme-jumps a:hover,.programme button:hover,.programme button[aria-pressed="true"] { background:var(--navy); color:white; }
+.programme :is(a,button,summary,input):focus-visible { outline:3px solid #9b6900; outline-offset:3px; }
+.programme-share { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.programme-share input { max-width:100%; min-width:0; width:100%; padding:8px; border:1px solid var(--line); }
+.programme-share label { max-width:100%; }
+.programme-sequence { list-style:decimal; padding:0 0 0 2.3rem; margin:0; }
+.programme-sequence > li { padding:9px 0 9px 5px; border-top:1px solid var(--line); scroll-margin-top:12px; }
+.programme-sequence > li::marker { color:#805700; font-weight:800; }
+.programme-sequence > li > strong { display:block; padding:7px 0; }
+.programme-sequence summary { cursor:pointer; padding:8px 10px; min-height:44px; font-weight:800; background:#fffdf8; }
+.programme-sequence summary small { display:block; margin-inline-start:1.05rem; font-size:.9rem; color:var(--muted); font-weight:500; }
+.programme-sequence details[open] summary { background:var(--navy); color:white; }
+.programme-sequence details[open] summary small { color:#e2e8f0; }
+.programme-lyrics,.programme-watchword { padding:clamp(12px,3vw,28px); margin:0; background:white; }
+.programme-lyrics h3 { font-family:Georgia,serif; font-size:1.5rem; line-height:1.2; }
+.programme-hymn-meta { font-size:.9rem; color:var(--muted); margin-block:6px 12px; }
+.programme-lyrics h4 { font-size:.9rem; font-weight:800; margin-bottom:4px; }
+.programme-lyrics > div { margin-block:15px; }
+.programme-lyrics > div p { font-size:1.125rem; line-height:1.75; white-space:pre-line; }
+.programme-reader-large .programme-lyrics > div p { font-size:1.4rem; }
+.programme-chorus { border-inline-start:3px solid var(--gold); background:#fbf3de; padding:12px 14px; }
+.programme-watchword { border-inline-start:4px solid var(--gold); }
+.programme-watchword p { font:clamp(1.35rem,4vw,2rem)/1.45 Georgia,serif; }
+.programme-watchword footer { font-weight:700; margin-top:8px; }
+.programme-announcements { margin-top:30px; }
+.programme-announcements ul { list-style:disc; padding-left:1.25rem; }
+.worship-cta { background:#fffdf8; padding:clamp(28px,6vw,68px) 0; border-bottom:1px solid var(--line); }
+.worship-cta .container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+.worship-cta h2 { font-size:clamp(2rem,5vw,3.5rem); margin-bottom:8px; }
+.mobile-links { max-height:calc(100dvh - 82px); overflow:auto; }
+.mobile-links a[aria-current="page"] { color:var(--gold); }
+@media (min-width:981px) and (max-width:1140px) {
+  .desktop-links { gap:15px; margin-right:16px; }
+}
+@page { margin:1.5cm; }
+@media print {
+  body:has(.programme) :is(.site-nav,.site-footer,.mobile-sticky,.programme-jumps,.programme-controls,.programme-share,.programme-back) { display:none !important; }
+  .programme,.programme-masthead,.programme-intro,.programme-lyrics,.programme-watchword,.programme-chorus,.programme-sequence details[open] summary { background:white; color:black; }
+  .programme .programme-width { width:100%; max-width:none; }
+  .programme-masthead,.programme-body,.programme-intro { padding:0; }
+  .programme-masthead { border:0; margin-bottom:18pt; }
+  .programme-masthead img { width:40pt; }
+  .programme-masthead h1 { font-size:25pt; }
+  .programme-masthead :is(span,p),.programme-sequence details[open] summary small { color:black; }
+  .programme-intro { border:0; }
+  .programme-lyrics { padding-block:6pt; }
+  .programme-reader .programme-lyrics > div p { font-size:11pt; line-height:1.5; }
+  .programme-sequence summary { list-style:none; }
+  .programme-sequence summary::-webkit-details-marker { display:none; }
+  .programme-sequence :is(summary,h3,h4) { break-after:avoid; }
+  .programme-lyrics > div,.programme-watchword { break-inside:avoid; }
+}

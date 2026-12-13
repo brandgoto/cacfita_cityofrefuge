@@ -25,6 +25,13 @@ export default function HomePage() {
       <ButtonLink href="/visit" tone="outline">Plan your visit</ButtonLink>
     </div></section>
 
+    <section className="worship-cta" aria-labelledby="worship-cta-title">
+      <div className="container">
+        <div><h2 id="worship-cta-title">Worship With Us</h2><p>Follow this Sunday’s programme, hymns and scripture.</p></div>
+        <ButtonLink href="/order-of-service" tone="navy">View Order of Service</ButtonLink>
+      </div>
+    </section>
+
     <section className="section welcome-section" id="welcome"><div className="container split-layout">
       <div className="portrait-media real-photo"><Image src="/church-family.jpg" alt="Members of the City of Refuge church community together in London" fill sizes="(max-width: 800px) 100vw, 45vw" /><span>Faith · People · Families · Community</span></div>
       <div className="prose-block"><Eyebrow>Welcome home</Eyebrow><h2>A church family for <em>London.</em></h2><p className="large-copy">CAC FITA London City of Refuge is a place to meet Jesus, build genuine relationships and grow in faith—whatever your story or stage of life.</p><p>Our church community is active and growing. The Word of God is lived, prayer is central, worship is wholehearted and every generation is invited to belong.</p><div className="button-row"><ButtonLink href="/about" tone="navy">Our story</ButtonLink><ButtonLink href={site.joinUrl} tone="outline" external>Join City of Refuge</ButtonLink></div></div>

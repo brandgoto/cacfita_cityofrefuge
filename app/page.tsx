@@ -1,8 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowDown, CalendarDays, MapPin } from "lucide-react";
 import { ButtonLink, EventSummary, ExpectationGrid, Eyebrow, SectionHeading, SiteFrame, SocialLinks } from "@/components/site-shell";
-import { galleryHighlights } from "@/lib/gallery-data";
 import { nextGathering, site } from "@/lib/site-data";
 
 export default function HomePage() {
@@ -44,25 +42,13 @@ export default function HomePage() {
     </div></section>
 
     <section className="community-proof"><div className="container community-proof-grid">
-      <div className="community-proof-copy"><Eyebrow light>We’ve begun</Eyebrow><h2>A real community,<br /><em>growing together.</em></h2><p>Our first gathering marked the beginning of a new church community here in London. Now we are continuing to build a place centred on Christ, genuine relationships, spiritual growth and purpose.</p><ButtonLink href="/visit">Come worship with us</ButtonLink></div>
-      <div className="community-proof-image"><Image src="/community-gathering.jpg" alt="People attending a City of Refuge gathering in London" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+      <div className="community-proof-copy"><Eyebrow light>We’ve begun</Eyebrow><h2>A real community,<br /><em>growing together.</em></h2><p>Our first gathering marked the beginning of a new church community here in London. Now we are continuing to build a place centred on Christ, genuine relationships, spiritual growth and purpose.</p><div className="button-row"><ButtonLink href="/visit">Come worship with us</ButtonLink><ButtonLink href="/gallery" tone="white">View gallery</ButtonLink></div></div>
+      <div className="community-proof-image"><Image src="/gallery/dec13-sunday-2356.webp" alt="People seated together during worship, including an adult holding a child" fill sizes="(max-width: 980px) 100vw, 55vw" /></div>
     </div></section>
 
     <section className="movement-section"><div className="container movement-grid">
       <div className="movement-copy"><Eyebrow light>Our movement</Eyebrow><p className="movement-script">Rooted in Faith</p><h2>Together.</h2><p>Grounded in Christ, strengthened through prayer and growing side by side as one church family.</p><ButtonLink href="/about" tone="white">What we believe</ButtonLink></div>
       <div className="movement-media"><Image src="/musicians.jpg" alt="Worship musicians rehearsing for a City of Refuge gathering" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
-    </div></section>
-
-    <section className="section home-gallery-tease"><div className="container">
-      <SectionHeading eyebrow="December 13 · Special Sunday" title={<>A Sunday <em>together.</em></>} copy="Prayer, music and moments of fellowship from A Special Sunday in His Presence." />
-      <div className="home-gallery-strip">
-        {galleryHighlights.map((photo) => (
-          <Link key={photo.src} href="/gallery#special-sunday" aria-label={`View gallery: ${photo.caption}`}>
-            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 680px) 50vw, (max-width: 980px) 33vw, 17vw" />
-          </Link>
-        ))}
-      </div>
-      <div className="center-action"><ButtonLink href="/gallery#special-sunday" tone="navy">See the Special Sunday gallery</ButtonLink></div>
     </div></section>
 
     <section className="section expectations-section"><div className="container"><SectionHeading eyebrow="What you’ll find here" title={<>Come as you are.<br /><em>There is room for you.</em></>} copy="A thoughtful, joyful church experience centred on Jesus and shaped around real life." /><ExpectationGrid /><div className="center-action"><ButtonLink href="/visit" tone="navy">Your first Sunday</ButtonLink></div></div></section>

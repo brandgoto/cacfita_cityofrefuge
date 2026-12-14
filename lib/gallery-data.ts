@@ -14,7 +14,7 @@ export const featuredPhotos = {
   musicians: "/musicians.jpg",
 } as const;
 
-export const galleryPhotos: GalleryPhoto[] = [
+const earlierPhotos: GalleryPhoto[] = [
   {
     src: "/gallery/fullsizerender.jpg",
     alt: "A woman leading prayer during a City of Refuge gathering",
@@ -149,8 +149,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
 ];
 
-const specialSundayCaptions = [
-  ["special-sunday-message","A speaker with a microphone beside the Special Sunday display","A Special Sunday in His Presence"],
+const recentPhotoCaptions = [
   ["sunday-2357","People seated together during the Sunday service","Together on Sunday"],
   ["prayer-and-keys","A minister leads prayer beside a keyboard player","Prayer and worship"],
   ["quiet-embrace","An adult holds a sleeping child during the gathering","A quiet moment"],
@@ -173,9 +172,10 @@ const specialSundayCaptions = [
   ["gathered-listeners","Two attendees seated in a row of chairs","Gathered to listen"],
   ["listening-in-gold","An attendee in a gold sweater listening during the service","A moment to listen"],
   ["listening-in-the-pew","An attendee in a white shirt listens with others seated behind her","Taking it in"],
+  ["special-sunday-message","A speaker with a microphone at City of Refuge","Sharing the Word"],
 ] as const;
 
-export const specialSundayPhotos: GalleryPhoto[] = specialSundayCaptions.map(
+const recentPhotos: GalleryPhoto[] = recentPhotoCaptions.map(
   ([file, alt, caption]) => ({
     src: `/gallery/dec13-${file}.webp`,
     alt,
@@ -184,4 +184,4 @@ export const specialSundayPhotos: GalleryPhoto[] = specialSundayCaptions.map(
   }),
 );
 
-export const galleryHighlights = specialSundayPhotos.slice(0, 6);
+export const galleryPhotos = [...recentPhotos, ...earlierPhotos];

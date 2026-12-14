@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink, PageHero, SiteFrame } from "@/components/site-shell";
-import { galleryPhotos, specialSundayPhotos, type GalleryPhoto } from "@/lib/gallery-data";
+import { galleryPhotos, type GalleryPhoto } from "@/lib/gallery-data";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: "Gallery | CAC FITA London City of Refuge",
     description: "See moments from our gatherings, worship and church community in London.",
     url: "/gallery",
-    images: [{ url: specialSundayPhotos[0].src, alt: specialSundayPhotos[0].alt }],
+    images: [{ url: galleryPhotos[0].src, alt: galleryPhotos[0].alt }],
   },
 };
 
@@ -56,24 +56,11 @@ export default function GalleryPage() {
           </ButtonLink>
         </PageHero>
 
-        <section className="section gallery-page" id="special-sunday">
+        <section className="section gallery-page" id="photos">
           <div className="container">
             <div className="event-feature-head">
               <div>
-                <p className="event-label"><time dateTime="2026-12-13">December 13, 2026</time></p>
-                <h2>A Special Sunday<br /><em>in His Presence.</em></h2>
-              </div>
-              <p>From prayer and music to coffee and quiet moments between generations, here’s a look back at our Special Sunday service.</p>
-            </div>
-            <PhotoGrid photos={specialSundayPhotos} />
-          </div>
-        </section>
-
-        <section className="section" id="earlier-gatherings">
-          <div className="container">
-            <div className="event-feature-head">
-              <div>
-                <p className="event-label">Earlier gatherings</p>
+                <p className="event-label">Photo gallery</p>
                 <h2>
                   Faith, people
                   <br />

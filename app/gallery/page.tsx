@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink, PageHero, SiteFrame } from "@/components/site-shell";
-import { galleryPhotos } from "@/lib/gallery-data";
+import { galleryPhotos, specialSundayPhotos, type GalleryPhoto } from "@/lib/gallery-data";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -12,9 +12,27 @@ export const metadata: Metadata = {
     title: "Gallery | CAC FITA London City of Refuge",
     description: "See moments from our gatherings, worship and church community in London.",
     url: "/gallery",
-    images: [{ url: "/gallery/fullsizerender.jpg", alt: "Worship at City of Refuge" }],
+    images: [{ url: specialSundayPhotos[0].src, alt: specialSundayPhotos[0].alt }],
   },
 };
+
+function PhotoGrid({ photos }: { photos: GalleryPhoto[] }) {
+  return (
+    <div className="photo-masonry">
+      {photos.map((photo) => (
+        <figure key={photo.src} className={`photo-tile photo-${photo.orientation}`}>
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 33vw"
+          />
+          <figcaption>{photo.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export default function GalleryPage() {
   return (
@@ -38,11 +56,24 @@ export default function GalleryPage() {
           </ButtonLink>
         </PageHero>
 
-        <section className="section gallery-page">
+        <section className="section gallery-page" id="special-sunday">
           <div className="container">
             <div className="event-feature-head">
               <div>
-                <p className="event-label">Photo gallery</p>
+                <p className="event-label"><time dateTime="2026-12-13">December 13, 2026</time></p>
+                <h2>A Special Sunday<br /><em>in His Presence.</em></h2>
+              </div>
+              <p>From prayer and music to coffee and quiet moments between generations, here’s a look back at our Special Sunday service.</p>
+            </div>
+            <PhotoGrid photos={specialSundayPhotos} />
+          </div>
+        </section>
+
+        <section className="section" id="earlier-gatherings">
+          <div className="container">
+            <div className="event-feature-head">
+              <div>
+                <p className="event-label">Earlier gatherings</p>
                 <h2>
                   Faith, people
                   <br />
@@ -52,19 +83,7 @@ export default function GalleryPage() {
               <p>A living record of how God is gathering a people in London — one Sunday, one song and one relationship at a time.</p>
             </div>
 
-            <div className="photo-masonry">
-              {galleryPhotos.map((photo) => (
-                <figure key={photo.src} className={`photo-tile photo-${photo.orientation}`}>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                  />
-                  <figcaption>{photo.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <PhotoGrid photos={galleryPhotos} />
           </div>
         </section>
 

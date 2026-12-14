@@ -54,15 +54,15 @@ export default function HomePage() {
     </div></section>
 
     <section className="section home-gallery-tease"><div className="container">
-      <SectionHeading eyebrow="From our gatherings" title={<>Moments that feel like <em>home.</em></>} copy="A glimpse of worship, prayer and community as City of Refuge grows in London." />
+      <SectionHeading eyebrow="December 13 · Special Sunday" title={<>A Sunday <em>together.</em></>} copy="Prayer, music and moments of fellowship from A Special Sunday in His Presence." />
       <div className="home-gallery-strip">
         {galleryHighlights.map((photo) => (
-          <Link key={photo.src} href="/gallery" aria-label={`View gallery: ${photo.caption}`}>
-            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 50vw, 16vw" />
+          <Link key={photo.src} href="/gallery#special-sunday" aria-label={`View gallery: ${photo.caption}`}>
+            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 680px) 50vw, (max-width: 980px) 33vw, 17vw" />
           </Link>
         ))}
       </div>
-      <div className="center-action"><ButtonLink href="/gallery" tone="navy">Open the gallery</ButtonLink></div>
+      <div className="center-action"><ButtonLink href="/gallery#special-sunday" tone="navy">See the Special Sunday gallery</ButtonLink></div>
     </div></section>
 
     <section className="section expectations-section"><div className="container"><SectionHeading eyebrow="What you’ll find here" title={<>Come as you are.<br /><em>There is room for you.</em></>} copy="A thoughtful, joyful church experience centred on Jesus and shaped around real life." /><ExpectationGrid /><div className="center-action"><ButtonLink href="/visit" tone="navy">Your first Sunday</ButtonLink></div></div></section>

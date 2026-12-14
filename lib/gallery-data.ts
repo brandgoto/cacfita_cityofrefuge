@@ -149,14 +149,39 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
 ];
 
-/** A curated strip for homepage / events teasers. */
-export const galleryHighlights = galleryPhotos.filter((photo) =>
-  [
-    "/gallery/fullsizerender.jpg",
-    "/gallery/img-1769.jpg",
-    "/musicians.jpg",
-    "/gallery/fullsizerender-5.jpg",
-    "/pastor-speaking.jpg",
-    "/gallery/img-1770.jpg",
-  ].includes(photo.src),
+const specialSundayCaptions = [
+  ["special-sunday-message","A speaker with a microphone beside the Special Sunday display","A Special Sunday in His Presence"],
+  ["sunday-2357","People seated together during the Sunday service","Together on Sunday"],
+  ["prayer-and-keys","A minister leads prayer beside a keyboard player","Prayer and worship"],
+  ["quiet-embrace","An adult holds a sleeping child during the gathering","A quiet moment"],
+  ["keyboard-in-worship","A keyboard player beneath the Let Us Pray display","Music in worship"],
+  ["coffee-and-fellowship","An attendee takes a sip from a festive coffee cup","Coffee and fellowship"],
+  ["sunday-2331","Attendees standing among rows of chairs","Standing together"],
+  ["sunday-2333","An attendee in a gold sweater stands behind a seated family","Faith across generations"],
+  ["sunday-2334","An attendee in a cream shirt stands near the windows","Sunday worship"],
+  ["sunday-2335","An attendee stands by the window with folded arms","A moment of reflection"],
+  ["sunday-2346","A child stands in the aisle holding a small bag","Little steps"],
+  ["sunday-2347","A child walks across the gathering room","Room to explore"],
+  ["sunday-2348","A speaker at the lectern in front of the announcements screen","Sunday announcements"],
+  ["sunday-2349","A speaker and keyboard player at the front of the gathering room","From the front of the room"],
+  ["sunday-2351","A speaker seated at a table in a red checked jacket","At the table"],
+  ["sunday-2354","Attendees seated by the windows during the service","Listening together"],
+  ["sunday-2355","An attendee in a gold sweater seated beside a row of chairs","Faces of Sunday"],
+  ["sunday-2356","Attendees seated together, including an adult holding a child","Worship across generations"],
+  ["family-in-the-pew","An adult holds a child while others sit nearby","Together as family"],
+  ["prayer-at-the-lectern","A speaker holds a microphone in front of the Let Us Pray display","Let us pray"],
+  ["gathered-listeners","Two attendees seated in a row of chairs","Gathered to listen"],
+  ["listening-in-gold","An attendee in a gold sweater listening during the service","A moment to listen"],
+  ["listening-in-the-pew","An attendee in a white shirt listens with others seated behind her","Taking it in"],
+] as const;
+
+export const specialSundayPhotos: GalleryPhoto[] = specialSundayCaptions.map(
+  ([file, alt, caption]) => ({
+    src: `/gallery/dec13-${file}.webp`,
+    alt,
+    caption,
+    orientation: "portrait",
+  }),
 );
+
+export const galleryHighlights = specialSundayPhotos.slice(0, 6);

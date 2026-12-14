@@ -8,7 +8,7 @@ import { nextGathering, site } from "@/lib/site-data";
 export default function HomePage() {
   return <SiteFrame><main>
     <section className="home-hero">
-      <Image className="home-hero-image" src="/gallery/fullsizerender.jpg" alt="Worship and prayer at a City of Refuge gathering in London" fill priority sizes="100vw" />
+      <Image className="home-hero-image" src="/gallery/dec13-prayer-and-keys.webp" alt="A minister leads prayer beside a keyboard player at City of Refuge" fill priority sizes="100vw" />
       <div className="home-hero-shade" />
       <div className="container home-hero-content">
         <Eyebrow light>Rooted in Faith Together</Eyebrow>
@@ -33,7 +33,7 @@ export default function HomePage() {
     </section>
 
     <section className="section welcome-section" id="welcome"><div className="container split-layout">
-      <div className="portrait-media real-photo"><Image src="/church-family.jpg" alt="Members of the City of Refuge church community together in London" fill sizes="(max-width: 800px) 100vw, 45vw" /><span>Faith · People · Families · Community</span></div>
+      <div className="portrait-media real-photo"><Image src="/gallery/dec13-sunday-2357.webp" alt="People seated together during the December 13 Sunday service" fill sizes="(max-width: 980px) 100vw, 45vw" /><span>Faith · People · Families · Community</span></div>
       <div className="prose-block"><Eyebrow>Welcome home</Eyebrow><h2>A church family for <em>London.</em></h2><p className="large-copy">CAC FITA London City of Refuge is a place to meet Jesus, build genuine relationships and grow in faith—whatever your story or stage of life.</p><p>Our church community is active and growing. The Word of God is lived, prayer is central, worship is wholehearted and every generation is invited to belong.</p><div className="button-row"><ButtonLink href="/about" tone="navy">Our story</ButtonLink><ButtonLink href={site.joinUrl} tone="outline" external>Join City of Refuge</ButtonLink></div></div>
     </div></section>
 

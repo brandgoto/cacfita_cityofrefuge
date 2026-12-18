@@ -251,5 +251,451 @@
         "title": "Benediction"
       }
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "time": "10:00 AM",
+    "status": "published",
+    "title": "Maiden 5 Lessons Christmas Carol Service",
+    "theme": "Joy to the World",
+    "venue": [
+      "Courtyard by Marriott London",
+      "864 Exeter Road, London, Ontario, Canada"
+    ],
+    "items": [
+      {
+        "id": "praise-and-worship",
+        "title": "Praise and Worship"
+      },
+      {
+        "id": "opening-hymn",
+        "title": "Opening Hymn",
+        "hymn": {
+          "number": 77,
+          "book": "CAC GHB",
+          "title": "All hail the power of Jesus’ name",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "All hail the pow'r of Jesus' name,",
+                "Let angels prostrate fall,",
+                "Let angels prostrate fall,",
+                "Bring forth the royal diadem.",
+                "And crown Him crown Him,",
+                "Crown Him crown Him,",
+                "And crown Him Lord of all."
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "Ye chosen seed of Israel's race,",
+                "Ye ransomed from the fall,",
+                "Ye ransomed from the fall,",
+                "Hail Him who saves you by His grace."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Let every kindred ev'ry tribe,",
+                "On this terrestrial ball,",
+                "On this terrestrial ball,",
+                "To Him all majesty ascribes."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "O that with yonder sacred throng,",
+                "We at His feet may fall,",
+                "We at His feet may fall,",
+                "We'll join the everlasting song."
+              ]
+            }
+          ],
+          "reference": "Rev 17:14",
+          "scripture": "For He is Lord of Lords and King of Kings"
+        }
+      },
+      {
+        "id": "opening-prayer",
+        "title": "Opening Prayer"
+      },
+      {
+        "id": "intimation-introduction",
+        "title": "Intimation / Introduction"
+      },
+      {
+        "id": "first-lesson",
+        "title": "First Lesson — Genesis 3:7–15"
+      },
+      {
+        "id": "first-hymn",
+        "title": "First Hymn",
+        "hymn": {
+          "number": 257,
+          "book": "CAC GHB",
+          "title": "Amazing grace how sweet the sound",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "Amazing grace how sweet the sound,",
+                "That saved a wretch like me;",
+                "I once was lost, but now am found",
+                "Was blind, but now I see."
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "T'was grace that taught my heart to fear,",
+                "And grace my fears relieved;",
+                "How precious did that grace appear",
+                "The hour I first believed."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Through many dangers, toil and snares,",
+                "I have already come;",
+                "'Tis grace has brought me safe thus far,",
+                "And grace will lead me home."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "Yes, when this heart and flesh shall fail",
+                "And mortal life shall cease",
+                "I shall possess within the vial",
+                "A life of joy and peace."
+              ]
+            },
+            {
+              "label": "Verse 5",
+              "lines": [
+                "When we've been there ten thousand years",
+                "Bright shining as the sun,",
+                "We've no less days to sing God's praise",
+                "Than when we've first begun."
+              ]
+            }
+          ],
+          "reference": "Rom 5:17",
+          "scripture": "Those who receive the abundance of grace and the face gift of righteousness reign in life"
+        }
+      },
+      {
+        "id": "carol-song-one",
+        "title": "Carol Song One"
+      },
+      {
+        "id": "second-lesson",
+        "title": "Second Lesson — Isaiah 9:6–7"
+      },
+      {
+        "id": "second-hymn",
+        "title": "Second Hymn — CAC GHB 151",
+        "note": "Lyrics not supplied."
+      },
+      {
+        "id": "carol-song-two",
+        "title": "Carol Song Two"
+      },
+      {
+        "id": "third-lesson",
+        "title": "Third Lesson — Isaiah 53:1–10"
+      },
+      {
+        "id": "third-hymn",
+        "title": "Third Hymn",
+        "hymn": {
+          "number": 158,
+          "book": "CAC GHB",
+          "title": "All thanks to the Almighty",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "All thanks to the Almighty God",
+                "For sending Thy son to us",
+                "Let the whole world be filled with joy",
+                "Shout and rejoice all ye people",
+                "For thy great love upon us",
+                "Shout and rejoice ye believers",
+                "Let our souls be filled with joy"
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "All thanks to Thee Almighty God",
+                "For thy great love upon us",
+                "Thou hast sent the Saviour",
+                "On this day as we rejoice"
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Let all the seeds of the forests",
+                "Cocoa, palm tree and rubber",
+                "All the hidden treasures of ground",
+                "Give praises unto our King"
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "Let all the fishes in the Ocean",
+                "And all the birds of the air",
+                "Let all the beasts of the forests",
+                "Now give praise to our Lord"
+              ]
+            },
+            {
+              "label": "Verse 5",
+              "lines": [
+                "As we are rejoicing today",
+                "We beseech Thee trinity",
+                "Give us that we may adore thee",
+                "And the coming year to praise"
+              ]
+            }
+          ],
+          "reference": "Luk 2:11",
+          "scripture": "Born this day in the city of David who is Christ the Lord"
+        }
+      },
+      {
+        "id": "variety",
+        "title": "Variety — Special numbers"
+      },
+      {
+        "id": "fourth-lesson",
+        "title": "Fourth Lesson — Matthew 1:18–21"
+      },
+      {
+        "id": "fourth-hymn",
+        "title": "Fourth Hymn",
+        "hymn": {
+          "number": 161,
+          "book": "CAC GHB",
+          "title": "Hear the chorus of the angels",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "Hear the chorus of the angels",
+                "That sound around the world",
+                "Saviour is born into the world",
+                "He becomes son of man."
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "Lord Jesus Christ is born truly",
+                "Unto all human race",
+                "To save us from the satan’s pow’r",
+                "And from perdition way."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "All the hosts of heaven appear’d",
+                "To view the coming light",
+                "Glory to God in the highest",
+                "And unto men be peace."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "How ‘tis to know how difficult",
+                "His throne in heav’n to leave",
+                "To drink the cup of agony",
+                "For redemption of men."
+              ]
+            },
+            {
+              "label": "Verse 5",
+              "lines": [
+                "Let us give praises to our Lord",
+                "For His great love to us",
+                "He sent th’only begotten son",
+                "Into this world of woe."
+              ]
+            },
+            {
+              "label": "Verse 6",
+              "lines": [
+                "Thou son of God that’s born today",
+                "For the peace of the world",
+                "Abide with us Lord, with thy grace",
+                "And the Joy of thy birth."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "offering-offertory-prayers",
+        "title": "Offering / Offertory Prayers"
+      },
+      {
+        "id": "fifth-lesson",
+        "title": "Fifth Lesson — Luke 2:1–10"
+      },
+      {
+        "id": "fifth-hymn",
+        "title": "Fifth Hymn",
+        "hymn": {
+          "number": 152,
+          "book": "CAC GHB",
+          "title": "Joy to the world! The Lord is come;",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "Joy to the world! The Lord is come;",
+                "Let earth receive her King;",
+                "Let every heart prepare Him room,",
+                "And heaven and nature sing,",
+                "And heaven and nature sing,",
+                "And heav’n, and heav’n and nature sing."
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "Joy to the earth! the Saviour reigns;",
+                "Let men their songs employ;",
+                "While fields and floods, rocks, hills and plains",
+                "Repeat the sounding joy,",
+                "Repeat the sounding joy,",
+                "Repeat, repeat the sounding joy."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "No more let sins and sorrows grow,",
+                "Nor thorns infest the ground;",
+                "He comes to make His blessings flow",
+                "Far as the curse is found,",
+                "Far as the curse is found,",
+                "Far as, far as the curse is found."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "He rules the world with truth and grace,",
+                "And makes the nations prove",
+                "The glories of His righteousness",
+                "And wonders of His love,",
+                "And wonders of His love,",
+                "And wonders, and wonders of His love."
+              ]
+            }
+          ],
+          "reference": "Ps. 97:1",
+          "meter": "C.M."
+        }
+      },
+      {
+        "id": "carol-song-three",
+        "title": "Carol Song Three"
+      },
+      {
+        "id": "sermon",
+        "title": "Sermon"
+      },
+      {
+        "id": "prayer",
+        "title": "Prayer"
+      },
+      {
+        "id": "announcement",
+        "title": "Announcement"
+      },
+      {
+        "id": "closing-hymn",
+        "title": "Closing Hymn",
+        "hymn": {
+          "number": 724,
+          "book": "CAC GHB",
+          "title": "Stand up! stand up for Jesus!",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "Stand up! stand up for Jesus!",
+                "Ye soldiers of the cross;",
+                "Lift high His royal banner,",
+                "It must not suffer loss:",
+                "From vict’ry unto vict'ry",
+                "His army shall He lead,",
+                "Till every foe is vanquished",
+                "And Christ is Lord indeed."
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "Stand up! stand up for Jesus!",
+                "The trumpet call obey;",
+                "Forth to the mighty conflict",
+                "In this His glorious day.",
+                "Ye that are men, now serve Him",
+                "Against unnumbered foes;",
+                "Let courage rise with danger.",
+                "And strength to strength oppose."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Stand up! stand up for Jesus!",
+                "Stand in His strength alone;",
+                "The arm of flesh will fail you;",
+                "Ye dare not trust your own.",
+                "Put on the Gospel armor,",
+                "And, watching unto prayer,",
+                "Where duty calls, or danger,",
+                "Be never wanting there."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "Stand up! stand up for Jesus!",
+                "The strife will not be long:",
+                "This day the noise of battle,",
+                "The next the victor's song;",
+                "To him that overcometh",
+                "A crown of life shall be;",
+                "He, with the King of glory,",
+                "Shall reign eternally."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "silent-night",
+        "title": "Silent Night"
+      },
+      {
+        "id": "closing-prayer-and-benediction",
+        "title": "Closing Prayer and Benediction"
+      }
+    ]
   }
 ]

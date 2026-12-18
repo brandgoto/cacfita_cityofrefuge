@@ -6,6 +6,7 @@ export type ProgrammeItem = {
   note?: string;
   hymn?: {
     number: number;
+    book?: string;
     title: string;
     meter?: string;
     reference?: string;
@@ -21,6 +22,7 @@ export type ServiceProgramme = {
   time: string;
   status?: "draft" | "published";
   title?: string;
+  theme?: string;
   scriptureReading?: string;
   venue: string[];
   ministers?: { name: string; title: string }[];

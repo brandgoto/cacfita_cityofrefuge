@@ -30,6 +30,7 @@ export function ProgrammeScreen({ programme, latestPast, archive = false }: {
             <>
               <section className="programme-intro" aria-label="Service details">
                 {programme.title && <h2>{programme.title}</h2>}
+                {programme.theme && <p className="programme-theme"><strong>Theme</strong> · {programme.theme}</p>}
                 {programme.ministers && programme.ministers.length > 0 && (
                   <div className="programme-ministers">
                     <h3>Worshipping with us</h3>

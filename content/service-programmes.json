@@ -386,7 +386,7 @@
             }
           ],
           "reference": "Rom 5:17",
-          "scripture": "Those who receive the abundance of grace and the face gift of righteousness reign in life"
+          "scripture": "Those who receive the abundance of grace and the free gift of righteousness reign in life"
         }
       },
       {
@@ -399,8 +399,80 @@
       },
       {
         "id": "second-hymn",
-        "title": "Second Hymn — CAC GHB 151",
-        "note": "Lyrics not supplied."
+        "title": "Second Hymn",
+        "hymn": {
+          "number": 151,
+          "book": "CAC GHB",
+          "title": "Hark! the herald angels sing",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "Hark! the herald angels sing,",
+                "\"Glory to the new born King,",
+                "peace on earth, and mercy mild,",
+                "God and sinners reconciled!\"",
+                "Joyful, all ye nations rise,",
+                "join the triumph of the skies;",
+                "with th' angelic host proclaim,",
+                "\"Christ is born in Bethlehem!\""
+              ]
+            },
+            {
+              "label": "Chorus",
+              "lines": [
+                "Hark! the herald angels sing,",
+                "\"Glory to the new born King!\""
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "Christ, by highest heaven adored;",
+                "Christ, the everlasting Lord;",
+                "late in time behold him come,",
+                "offspring of a virgin's womb.",
+                "Veiled in flesh the Godhead see;",
+                "hail th' incarnate Deity,",
+                "pleased with us in flesh to dwell,",
+                "Jesus, our Emmanuel."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Hail the heaven-born Prince of Peace!",
+                "Hail the Sun of Righteousness!",
+                "Light and life to all he brings,",
+                "risen with healing in his wings.",
+                "Mild he lays his glory by,",
+                "born that we no more may die,",
+                "born to raise us from the earth,",
+                "born to give us second birth."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "Come, Desire of nations, come,",
+                "Fix in us Thy humble home;",
+                "Rise, the woman’s conquering Seed,",
+                "Bruise in us the serpent’s head.",
+                "Adam’s likeness now efface,",
+                "Stamp Thine image in its place:",
+                "Second Adam from above,",
+                "Reinstate us in thy love,"
+              ]
+            },
+            {
+              "label": "Chorus",
+              "lines": [
+                "Hark! the herald angels sing,",
+                "\"Glory to the new born King!\""
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "carol-song-two",
@@ -691,6 +763,14 @@
       {
         "id": "silent-night",
         "title": "Silent Night"
+      },
+      {
+        "id": "watchword",
+        "title": "Watchword",
+        "watchword": {
+          "reference": "Psalm 119:18",
+          "text": "Open my eyes, that I may see wondrous things from Your law."
+        }
       },
       {
         "id": "closing-prayer-and-benediction",

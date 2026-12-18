@@ -23,6 +23,7 @@ export type ServiceProgramme = {
   status?: "draft" | "published";
   title?: string;
   theme?: string;
+  themeScripture?: string;
   scriptureReading?: string;
   venue: string[];
   ministers?: { name: string; title: string }[];

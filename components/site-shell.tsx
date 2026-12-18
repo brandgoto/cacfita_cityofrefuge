@@ -18,12 +18,16 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || (href === "/order-of-service" && pathname.startsWith(href + "/"));
+  function handleMenuNavigate(href: string) {
+    setOpen(false);
+    if (pathname === href) window.scrollTo({ top: 0, behavior: "instant" });
+  }
   return <header className="site-nav"><div className="nav-inner">
-    <Link className="brand-lockup" href="/" aria-label="City of Refuge home"><Image src="/cac-logo.png" alt="" width={357} height={298} priority /><span><small>CAC FITA London</small><strong>City of Refuge</strong></span></Link>
-    <nav className="desktop-links" aria-label="Main navigation">{nav.map(([label, href]) => <Link className={isActive(href) ? "active" : ""} aria-current={isActive(href) ? "page" : undefined} key={href} href={href}>{label}</Link>)}</nav>
+    <Link className="brand-lockup" href="/" aria-label="City of Refuge home" onNavigate={() => handleMenuNavigate("/")}><Image src="/cac-logo.png" alt="" width={357} height={298} priority /><span><small>CAC FITA London</small><strong>City of Refuge</strong></span></Link>
+    <nav className="desktop-links" aria-label="Main navigation">{nav.map(([label, href]) => <Link className={isActive(href) ? "active" : ""} aria-current={isActive(href) ? "page" : undefined} key={href} href={href} onNavigate={() => handleMenuNavigate(href)}>{label}</Link>)}</nav>
     <ButtonLink href="/visit">Plan your visit</ButtonLink>
     <button className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
-  </div>{open && <nav id="mobile-menu" className="mobile-links" aria-label="Mobile navigation">{nav.map(([label, href]) => <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined} onClick={() => setOpen(false)}>{label}<ArrowRight /></Link>)}<ButtonLink href="/visit">Plan your visit</ButtonLink></nav>}</header>;
+  </div>{open && <nav id="mobile-menu" className="mobile-links" aria-label="Mobile navigation">{nav.map(([label, href]) => <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined} onNavigate={() => handleMenuNavigate(href)}>{label}<ArrowRight /></Link>)}<ButtonLink href="/visit">Plan your visit</ButtonLink></nav>}</header>;
 }
 
 export function Footer() {

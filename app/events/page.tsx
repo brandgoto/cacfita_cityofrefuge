@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink, PageHero, SiteFrame } from "@/components/site-shell";
 import { christmasCarol, nextGathering, site } from "@/lib/site-data";
+import { findProgramme } from "@/lib/service-programmes";
 
 export const metadata: Metadata = {
   title: "Events & Gatherings",
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function EventsPage() { return <SiteFrame><main>
+export default function EventsPage() {
+  const carolProgramme = findProgramme(christmasCarol.isoDate);
+  return <SiteFrame><main>
   <PageHero eyebrow="Gather with us" title={<>Faith grows<br /><em>in community.</em></>} copy="Discover what’s happening at City of Refuge and make plans to worship with us in London." image="/gallery/fullsizerender-2.jpg"><ButtonLink href="#upcoming">Upcoming gatherings</ButtonLink><ButtonLink href="/visit" tone="white">Plan your visit</ButtonLink></PageHero>
 
   <section className="section" id="upcoming">
@@ -33,6 +36,8 @@ export default function EventsPage() { return <SiteFrame><main>
         <article id={christmasCarol.id}>
           <p className="event-label"><time dateTime={christmasCarol.isoDate}>{christmasCarol.day}, {christmasCarol.date}</time> · {christmasCarol.time}</p>
           <h3>{christmasCarol.title}</h3>
+          {carolProgramme?.theme && <p><strong>{carolProgramme.theme}</strong>{carolProgramme.themeScripture && <><br />{carolProgramme.themeScripture}</>}</p>}
+          {carolProgramme?.ministers?.map(({ name, title }) => <p key={name}>Ministering: <strong>{name}</strong><br />{title}</p>)}
           <p>Celebrate Christmas at City of Refuge with carols and a community food giveaway.</p>
         </article>
       </div>

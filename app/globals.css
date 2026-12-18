@@ -5,7 +5,7 @@
 :root { --navy:#061c31; --navy-2:#0a2c49; --gold:#f2bd35; --gold-deep:#b57d00; --cream:#f7f3ea; --white:#fffdfa; --ink:#071d31; --muted:#596875; --line:#d9d2c4; }
 @theme inline { --color-background:var(--cream); --color-foreground:var(--ink); --color-primary:var(--navy); --color-primary-foreground:white; --color-secondary:var(--gold); --color-secondary-foreground:var(--navy); --color-border:var(--line); --font-sans:"Avenir Next",Avenir,"Segoe UI",sans-serif; --font-serif:Georgia,"Times New Roman",serif; }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:86px; }
+html { scroll-behavior:auto; scroll-padding-top:86px; }
 body { margin:0; background:var(--cream); color:var(--ink); font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif; font-size:16px; line-height:1.65; }
 a { color:inherit; text-decoration:none; }
 button,input,select,textarea { font:inherit; }

@@ -257,7 +257,14 @@
     "time": "10:00 AM",
     "status": "published",
     "title": "Maiden 5 Lessons Christmas Carol Service",
-    "theme": "Joy to the World",
+    "theme": "When Heaven Came Down to Earth",
+    "themeScripture": "Luke 2:8–20 (NKJV)",
+    "ministers": [
+      {
+        "name": "Pastor Adekunmi Browne",
+        "title": "CACNA Youth & Young Adult Director"
+      }
+    ],
     "venue": [
       "Courtyard by Marriott London",
       "864 Exeter Road, London, Ontario, Canada"

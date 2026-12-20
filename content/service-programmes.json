@@ -256,7 +256,7 @@
     "date": "2026-12-20",
     "time": "10:00 AM",
     "status": "published",
-    "title": "Maiden 5 Lessons Christmas Carol Service",
+    "title": "Maiden Christmas Carol Service with Five Bible Readings",
     "theme": "When Heaven Came Down to Earth",
     "themeScripture": "Luke 2:8–20 (NKJV)",
     "ministers": [
@@ -382,7 +382,7 @@
       },
       {
         "id": "first-lesson",
-        "title": "First Lesson — Genesis 3:7–15"
+        "title": "First Bible Reading — Genesis 3:7–15"
       },
       {
         "id": "first-hymn",
@@ -446,7 +446,7 @@
       },
       {
         "id": "second-lesson",
-        "title": "Second Lesson — Isaiah 9:6–7"
+        "title": "Second Bible Reading — Isaiah 9:6–7"
       },
       {
         "id": "second-hymn",
@@ -513,7 +513,7 @@
       },
       {
         "id": "third-lesson",
-        "title": "Third Lesson — Isaiah 53:1–10"
+        "title": "Third Bible Reading — Isaiah 53:1–10"
       },
       {
         "id": "third-hymn",
@@ -587,7 +587,7 @@
       },
       {
         "id": "fourth-lesson",
-        "title": "Fourth Lesson — Matthew 1:18–21"
+        "title": "Fourth Bible Reading — Matthew 1:18–21"
       },
       {
         "id": "fourth-hymn",
@@ -647,12 +647,8 @@
         }
       },
       {
-        "id": "offering-offertory-prayers",
-        "title": "Offering / Offertory Prayers"
-      },
-      {
         "id": "fifth-lesson",
-        "title": "Fifth Lesson — Luke 2:1–10"
+        "title": "Fifth Bible Reading — Luke 2:1–10"
       },
       {
         "id": "fifth-hymn",

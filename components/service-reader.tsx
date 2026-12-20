@@ -100,11 +100,11 @@ export function ServiceReader({ items }: { items: ProgrammeItem[] }) {
               <details>
                 <summary>
                   <span>{title}</span>
-                  <small>{hymn ? `${hymn.book ?? "CAC Hymn"} ${hymn.number} · ${hymn.title}` : watchword?.reference}</small>
+                  <small>{hymn ? (hymn.number ? `${hymn.book ?? "CAC Hymn"} ${hymn.number} · ${hymn.title}` : hymn.title) : watchword?.reference}</small>
                 </summary>
                 {hymn && <div className="programme-lyrics">
                   <h3>{hymn.title}</h3>
-                  <p className="programme-hymn-meta">{hymn.book ?? "CAC Hymn"} {hymn.number}{hymn.meter && ` · ${hymn.meter}`}{hymn.reference && ` · ${hymn.reference}`}</p>
+                  {hymn.number && <p className="programme-hymn-meta">{hymn.book ?? "CAC Hymn"} {hymn.number}{hymn.meter && ` · ${hymn.meter}`}{hymn.reference && ` · ${hymn.reference}`}</p>}
                   {hymn.scripture && <p><em>{hymn.scripture}</em></p>}
                   {hymn.sections.map(({ label, lines }, index) => (
                     <div className={/chorus|refrain/i.test(label) ? "programme-chorus" : undefined} key={index}>

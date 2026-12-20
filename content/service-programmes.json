@@ -278,52 +278,98 @@
         "id": "opening-hymn",
         "title": "Opening Hymn",
         "hymn": {
-          "number": 77,
-          "book": "CAC GHB",
-          "title": "All hail the power of Jesus’ name",
+          "title": "The First Noel",
           "sections": [
             {
               "label": "Verse 1",
               "lines": [
-                "All hail the pow'r of Jesus' name,",
-                "Let angels prostrate fall,",
-                "Let angels prostrate fall,",
-                "Bring forth the royal diadem.",
-                "And crown Him crown Him,",
-                "Crown Him crown Him,",
-                "And crown Him Lord of all."
+                "The first Noel the angel did say",
+                "was to certain poor shepherds in fields as they lay,",
+                "in fields where they lay keeping their sheep,",
+                "on a cold winter’s night that was so deep."
+              ]
+            },
+            {
+              "label": "Refrain",
+              "lines": [
+                "Noel, Noel, Noel, Noel,",
+                "Born is the King of Israel."
               ]
             },
             {
               "label": "Verse 2",
               "lines": [
-                "Ye chosen seed of Israel's race,",
-                "Ye ransomed from the fall,",
-                "Ye ransomed from the fall,",
-                "Hail Him who saves you by His grace."
+                "They looked up and saw a star",
+                "shining in the east beyond them far;",
+                "and to the earth it gave great light,",
+                "and so it continued both day and night."
+              ]
+            },
+            {
+              "label": "Refrain",
+              "lines": [
+                "Noel, Noel, Noel, Noel,",
+                "Born is the King of Israel."
               ]
             },
             {
               "label": "Verse 3",
               "lines": [
-                "Let every kindred ev'ry tribe,",
-                "On this terrestrial ball,",
-                "On this terrestrial ball,",
-                "To Him all majesty ascribes."
+                "And by the light of that same star",
+                "three wise men came from country far;",
+                "to seek for a king was their intent,",
+                "and to follow the star wherever it went."
+              ]
+            },
+            {
+              "label": "Refrain",
+              "lines": [
+                "Noel, Noel, Noel, Noel,",
+                "Born is the King of Israel."
               ]
             },
             {
               "label": "Verse 4",
               "lines": [
-                "O that with yonder sacred throng,",
-                "We at His feet may fall,",
-                "We at His feet may fall,",
-                "We'll join the everlasting song."
+                "This star drew nigh to the northwest;",
+                "o’er Bethlehem it took its rest,",
+                "and there it did both stop and stay,",
+                "right over the place where Jesus lay."
+              ]
+            },
+            {
+              "label": "Refrain",
+              "lines": [
+                "Noel, Noel, Noel, Noel,",
+                "Born is the King of Israel."
+              ]
+            },
+            {
+              "label": "Verse 5",
+              "lines": [
+                "Then entered in those wise men three,",
+                "full reverently upon their knee,",
+                "and offered there in his presence",
+                "their gold, and myrrh, and frankincense."
+              ]
+            },
+            {
+              "label": "Refrain",
+              "lines": [
+                "Noel, Noel, Noel, Noel,",
+                "Born is the King of Israel."
+              ]
+            },
+            {
+              "label": "Verse 6",
+              "lines": [
+                "Then let us all with one accord",
+                "sing praises to our heavenly Lord,",
+                "that hath made heaven and earth of nought,",
+                "and with his blood our life hath bought."
               ]
             }
-          ],
-          "reference": "Rev 17:14",
-          "scripture": "For He is Lord of Lords and King of Kings"
+          ]
         }
       },
       {
@@ -342,63 +388,61 @@
         "id": "first-hymn",
         "title": "First Hymn",
         "hymn": {
-          "number": 257,
+          "number": 154,
           "book": "CAC GHB",
-          "title": "Amazing grace how sweet the sound",
+          "title": "O Come, All Ye Faithful",
           "sections": [
             {
               "label": "Verse 1",
               "lines": [
-                "Amazing grace how sweet the sound,",
-                "That saved a wretch like me;",
-                "I once was lost, but now am found",
-                "Was blind, but now I see."
+                "O come, all ye faithful,",
+                "Joyful and triumphant,",
+                "Come ye, O come ye to Bethlehem;",
+                "Come and behold Him",
+                "Born the King of angels."
+              ]
+            },
+            {
+              "label": "Chorus",
+              "lines": [
+                "O come let us adore Him,",
+                "O come let us adore Him,",
+                "O come let us adore Him,",
+                "Christ the Lord"
               ]
             },
             {
               "label": "Verse 2",
               "lines": [
-                "T'was grace that taught my heart to fear,",
-                "And grace my fears relieved;",
-                "How precious did that grace appear",
-                "The hour I first believed."
+                "True God of true God",
+                "Light of Light eternal,",
+                "Lo! He abhors not the Virgin's womb",
+                "Son of the Father",
+                "Begotten, not created"
               ]
             },
             {
               "label": "Verse 3",
               "lines": [
-                "Through many dangers, toil and snares,",
-                "I have already come;",
-                "'Tis grace has brought me safe thus far,",
-                "And grace will lead me home."
+                "Sing choirs of angels,",
+                "Sing in exultation,",
+                "Sing, all ye citizen of heav'n above",
+                "Glory to God",
+                "In the highest"
               ]
             },
             {
               "label": "Verse 4",
               "lines": [
-                "Yes, when this heart and flesh shall fail",
-                "And mortal life shall cease",
-                "I shall possess within the vial",
-                "A life of joy and peace."
-              ]
-            },
-            {
-              "label": "Verse 5",
-              "lines": [
-                "When we've been there ten thousand years",
-                "Bright shining as the sun,",
-                "We've no less days to sing God's praise",
-                "Than when we've first begun."
+                "Yea, Lord, we greet Thee,",
+                "Born this happy morning,",
+                "Jesus, to Thee be glory given,",
+                "Word of the Father,",
+                "Now in flesh appearing"
               ]
             }
-          ],
-          "reference": "Rom 5:17",
-          "scripture": "Those who receive the abundance of grace and the free gift of righteousness reign in life"
+          ]
         }
-      },
-      {
-        "id": "carol-song-one",
-        "title": "Carol Song One"
       },
       {
         "id": "second-lesson",
@@ -406,84 +450,66 @@
       },
       {
         "id": "second-hymn",
-        "title": "Second Hymn",
+        "title": "Second Hymn / Carol",
         "hymn": {
-          "number": 151,
+          "number": 150,
           "book": "CAC GHB",
-          "title": "Hark! the herald angels sing",
+          "title": "Angels from the Realms of Glory",
           "sections": [
             {
               "label": "Verse 1",
               "lines": [
-                "Hark! the herald angels sing,",
-                "\"Glory to the new born King,",
-                "peace on earth, and mercy mild,",
-                "God and sinners reconciled!\"",
-                "Joyful, all ye nations rise,",
-                "join the triumph of the skies;",
-                "with th' angelic host proclaim,",
-                "\"Christ is born in Bethlehem!\""
+                "Angels from the realms of glory",
+                "Wing your flight o'er all the earth;",
+                "Ye, who sang creation's story,",
+                "Now proclaim Messiah's birth,"
               ]
             },
             {
               "label": "Chorus",
               "lines": [
-                "Hark! the herald angels sing,",
-                "\"Glory to the new born King!\""
+                "Come and worship,",
+                "Worship Christ the new-born King."
               ]
             },
             {
               "label": "Verse 2",
               "lines": [
-                "Christ, by highest heaven adored;",
-                "Christ, the everlasting Lord;",
-                "late in time behold him come,",
-                "offspring of a virgin's womb.",
-                "Veiled in flesh the Godhead see;",
-                "hail th' incarnate Deity,",
-                "pleased with us in flesh to dwell,",
-                "Jesus, our Emmanuel."
+                "Shepherds in the field abiding,",
+                "Watching o'er your flocks by night,",
+                "God with man is now residing,",
+                "Yonder shines the infant light;"
               ]
             },
             {
               "label": "Verse 3",
               "lines": [
-                "Hail the heaven-born Prince of Peace!",
-                "Hail the Sun of Righteousness!",
-                "Light and life to all he brings,",
-                "risen with healing in his wings.",
-                "Mild he lays his glory by,",
-                "born that we no more may die,",
-                "born to raise us from the earth,",
-                "born to give us second birth."
+                "Sages, leave your contemplations;",
+                "Brighter visions beam afar,",
+                "Seek the great Desire of nations,",
+                "Ye have seen His natal star,"
               ]
             },
             {
               "label": "Verse 4",
               "lines": [
-                "Come, Desire of nations, come,",
-                "Fix in us Thy humble home;",
-                "Rise, the woman’s conquering Seed,",
-                "Bruise in us the serpent’s head.",
-                "Adam’s likeness now efface,",
-                "Stamp Thine image in its place:",
-                "Second Adam from above,",
-                "Reinstate us in thy love,"
+                "Saints, before the altar bending",
+                "Watching long with hope and fear,",
+                "Suddenly the Lord, descending,",
+                "In His temple shall appear,"
               ]
             },
             {
-              "label": "Chorus",
+              "label": "Verse 5",
               "lines": [
-                "Hark! the herald angels sing,",
-                "\"Glory to the new born King!\""
+                "All creation, join in praising",
+                "God the Father, Spirit, Son -",
+                "Evermore your voices raising",
+                "To th' Eternal Three in One."
               ]
             }
           ]
         }
-      },
-      {
-        "id": "carol-song-two",
-        "title": "Carol Song Two"
       },
       {
         "id": "third-lesson",
@@ -493,66 +519,71 @@
         "id": "third-hymn",
         "title": "Third Hymn",
         "hymn": {
-          "number": 158,
+          "number": 151,
           "book": "CAC GHB",
-          "title": "All thanks to the Almighty",
+          "title": "Hark! The Herald-Angels Sing",
           "sections": [
             {
               "label": "Verse 1",
               "lines": [
-                "All thanks to the Almighty God",
-                "For sending Thy son to us",
-                "Let the whole world be filled with joy",
-                "Shout and rejoice all ye people",
-                "For thy great love upon us",
-                "Shout and rejoice ye believers",
-                "Let our souls be filled with joy"
+                "Hark! The herald-angels sing",
+                "Glory to the new-born King,",
+                "Peace on earth, and mercy mild,",
+                "God and sinners reconciled,",
+                "Joyful, all ye nations, rise,",
+                "Join the triumph of the skies,",
+                "With the angelic host proclaim,",
+                "Christ is born in Bethlehem."
+              ]
+            },
+            {
+              "label": "Chorus",
+              "lines": [
+                "Hark! The herald-angels sing",
+                "Glory to the new-born King"
               ]
             },
             {
               "label": "Verse 2",
               "lines": [
-                "All thanks to Thee Almighty God",
-                "For thy great love upon us",
-                "Thou hast sent the Saviour",
-                "On this day as we rejoice"
+                "Christ, by highest heav'n ador'd,",
+                "Christ, the everlasting Lord",
+                "Late in time behold Him come,",
+                "Offspring of a virgin's womb!",
+                "Veiled in flesh the Godhead see;",
+                "Hail the incarnate Deity!",
+                "Pleas'd as Man with man to dwell,",
+                "Jesus, our Immanuel"
               ]
             },
             {
               "label": "Verse 3",
               "lines": [
-                "Let all the seeds of the forests",
-                "Cocoa, palm tree and rubber",
-                "All the hidden treasures of ground",
-                "Give praises unto our King"
+                "Hail the heav'n-born Prince of Peace!",
+                "Hail the Sun of Righteousness!",
+                "Light and life to all He brings,",
+                "Risen with healing in His wings,",
+                "Mild He lays His glory by,",
+                "Born that man no more may die,",
+                "Born to raise the sons of earth,",
+                "Born to give them second birth."
               ]
             },
             {
               "label": "Verse 4",
               "lines": [
-                "Let all the fishes in the Ocean",
-                "And all the birds of the air",
-                "Let all the beasts of the forests",
-                "Now give praise to our Lord"
-              ]
-            },
-            {
-              "label": "Verse 5",
-              "lines": [
-                "As we are rejoicing today",
-                "We beseech Thee trinity",
-                "Give us that we may adore thee",
-                "And the coming year to praise"
+                "Come, Desire of nations, come,",
+                "Fix in us Thy humble home,",
+                "Rise, the woman's conquering Seed,",
+                "Bruise in us the serpent's head.",
+                "Adam's likeness now efface,",
+                "Stamp Thine image in its place,",
+                "Second Adam from above,",
+                "Reinstate us in thy love."
               ]
             }
-          ],
-          "reference": "Luk 2:11",
-          "scripture": "Born this day in the city of David who is Christ the Lord"
+          ]
         }
-      },
-      {
-        "id": "variety",
-        "title": "Variety — Special numbers"
       },
       {
         "id": "fourth-lesson",
@@ -562,82 +593,9 @@
         "id": "fourth-hymn",
         "title": "Fourth Hymn",
         "hymn": {
-          "number": 161,
-          "book": "CAC GHB",
-          "title": "Hear the chorus of the angels",
-          "sections": [
-            {
-              "label": "Verse 1",
-              "lines": [
-                "Hear the chorus of the angels",
-                "That sound around the world",
-                "Saviour is born into the world",
-                "He becomes son of man."
-              ]
-            },
-            {
-              "label": "Verse 2",
-              "lines": [
-                "Lord Jesus Christ is born truly",
-                "Unto all human race",
-                "To save us from the satan’s pow’r",
-                "And from perdition way."
-              ]
-            },
-            {
-              "label": "Verse 3",
-              "lines": [
-                "All the hosts of heaven appear’d",
-                "To view the coming light",
-                "Glory to God in the highest",
-                "And unto men be peace."
-              ]
-            },
-            {
-              "label": "Verse 4",
-              "lines": [
-                "How ‘tis to know how difficult",
-                "His throne in heav’n to leave",
-                "To drink the cup of agony",
-                "For redemption of men."
-              ]
-            },
-            {
-              "label": "Verse 5",
-              "lines": [
-                "Let us give praises to our Lord",
-                "For His great love to us",
-                "He sent th’only begotten son",
-                "Into this world of woe."
-              ]
-            },
-            {
-              "label": "Verse 6",
-              "lines": [
-                "Thou son of God that’s born today",
-                "For the peace of the world",
-                "Abide with us Lord, with thy grace",
-                "And the Joy of thy birth."
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "id": "offering-offertory-prayers",
-        "title": "Offering / Offertory Prayers"
-      },
-      {
-        "id": "fifth-lesson",
-        "title": "Fifth Lesson — Luke 2:1–10"
-      },
-      {
-        "id": "fifth-hymn",
-        "title": "Fifth Hymn",
-        "hymn": {
           "number": 152,
           "book": "CAC GHB",
-          "title": "Joy to the world! The Lord is come;",
+          "title": "Joy to the World",
           "sections": [
             {
               "label": "Verse 1",
@@ -647,18 +605,18 @@
                 "Let every heart prepare Him room,",
                 "And heaven and nature sing,",
                 "And heaven and nature sing,",
-                "And heav’n, and heav’n and nature sing."
+                "And heav'n, and heav'n and nature sing."
               ]
             },
             {
               "label": "Verse 2",
               "lines": [
-                "Joy to the earth! the Saviour reigns;",
+                "Joy to the earth! The Saviour reigns;",
                 "Let men their songs employ;",
                 "While fields and floods, rocks, hills and plains",
                 "Repeat the sounding joy,",
                 "Repeat the sounding joy,",
-                "Repeat, repeat the sounding joy."
+                "Repeat, repeat the sounding joy,"
               ]
             },
             {
@@ -678,8 +636,8 @@
                 "He rules the world with truth and grace,",
                 "And makes the nations prove",
                 "The glories of His righteousness",
-                "And wonders of His love,",
-                "And wonders of His love,",
+                "And wonders of His love",
+                "And wonders of His love",
                 "And wonders, and wonders of His love."
               ]
             }
@@ -689,8 +647,62 @@
         }
       },
       {
-        "id": "carol-song-three",
-        "title": "Carol Song Three"
+        "id": "offering-offertory-prayers",
+        "title": "Offering / Offertory Prayers"
+      },
+      {
+        "id": "fifth-lesson",
+        "title": "Fifth Lesson — Luke 2:1–10"
+      },
+      {
+        "id": "fifth-hymn",
+        "title": "Fifth Hymn",
+        "hymn": {
+          "number": 93,
+          "book": "CAC GHB",
+          "title": "To God Be the Glory",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "To God be the glory, great things He hath done,",
+                "So loved He the world that He gave us His Son,",
+                "Who yielded His life an atonement for sin,",
+                "And open'd the Life Gate that all may go in."
+              ]
+            },
+            {
+              "label": "Chorus",
+              "lines": [
+                "Praise the Lord! Praise the Lord!",
+                "Let the earth hear His voice!",
+                "Praise the Lord! Praise the Lord!",
+                "Let the people rejoice!",
+                "O come to the Father, through Jesus the Son;",
+                "And give Him the glory! Great things He hath done."
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "O perfect redemption, the purchase of blood",
+                "To every believer the promise of God;",
+                "The vilest offender who truly believes,",
+                "That moment from Jesus a pardon receives."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Great things He hath taught us, great things He hath done,",
+                "And great our rejoicing through",
+                "Jesus the Son;",
+                "But purer, and higher, and greater will be",
+                "Our wonder, our transport when Jesus we see."
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "sermon",
@@ -708,81 +720,52 @@
         "id": "closing-hymn",
         "title": "Closing Hymn",
         "hymn": {
-          "number": 724,
-          "book": "CAC GHB",
-          "title": "Stand up! stand up for Jesus!",
+          "title": "Silent Night",
           "sections": [
             {
               "label": "Verse 1",
               "lines": [
-                "Stand up! stand up for Jesus!",
-                "Ye soldiers of the cross;",
-                "Lift high His royal banner,",
-                "It must not suffer loss:",
-                "From vict’ry unto vict'ry",
-                "His army shall He lead,",
-                "Till every foe is vanquished",
-                "And Christ is Lord indeed."
+                "Silent night, holy night",
+                "All is calm, all is bright",
+                "Round yon Virgin, Mother and Child",
+                "Holy Infant so tender and mild",
+                "Sleep in heavenly peace",
+                "Sleep in heavenly peace"
               ]
             },
             {
               "label": "Verse 2",
               "lines": [
-                "Stand up! stand up for Jesus!",
-                "The trumpet call obey;",
-                "Forth to the mighty conflict",
-                "In this His glorious day.",
-                "Ye that are men, now serve Him",
-                "Against unnumbered foes;",
-                "Let courage rise with danger.",
-                "And strength to strength oppose."
+                "Silent night, holy night",
+                "Shepherds quake at the sight",
+                "Glories stream from heaven afar",
+                "Heavenly hosts sing Alleluia",
+                "Christ the Savior is born",
+                "Christ the Savior is born"
               ]
             },
             {
               "label": "Verse 3",
               "lines": [
-                "Stand up! stand up for Jesus!",
-                "Stand in His strength alone;",
-                "The arm of flesh will fail you;",
-                "Ye dare not trust your own.",
-                "Put on the Gospel armor,",
-                "And, watching unto prayer,",
-                "Where duty calls, or danger,",
-                "Be never wanting there."
-              ]
-            },
-            {
-              "label": "Verse 4",
-              "lines": [
-                "Stand up! stand up for Jesus!",
-                "The strife will not be long:",
-                "This day the noise of battle,",
-                "The next the victor's song;",
-                "To him that overcometh",
-                "A crown of life shall be;",
-                "He, with the King of glory,",
-                "Shall reign eternally."
+                "Silent night, holy night",
+                "Son of God, love's pure light",
+                "Radiant beams from Thy holy face",
+                "With the dawn of redeeming grace",
+                "Jesus Lord, at Thy birth",
+                "Jesus Lord, at Thy birth"
               ]
             }
           ]
         }
       },
       {
-        "id": "silent-night",
-        "title": "Silent Night"
-      },
-      {
-        "id": "watchword",
-        "title": "Watchword",
-        "watchword": {
-          "reference": "Psalm 119:18",
-          "text": "Open my eyes, that I may see wondrous things from Your law."
-        }
-      },
-      {
         "id": "closing-prayer-and-benediction",
         "title": "Closing Prayer and Benediction"
       }
-    ]
+    ],
+    "watchword": {
+      "reference": "Psalm 119:18",
+      "text": "Open my eyes, that I may see wondrous things from Your law."
+    }
   }
 ]

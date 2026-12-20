@@ -42,6 +42,13 @@ export function ProgrammeScreen({ programme, latestPast, archive = false }: {
                 {programme.scriptureReading && <p><strong>Scripture reading</strong> · {programme.scriptureReading}</p>}
               </section>
               <ServiceReader items={programme.items} />
+              {programme.watchword && <section className="programme-announcements" aria-label="Watchword">
+                <h2>Watchword</h2>
+                <blockquote className="programme-watchword">
+                  <p>“{programme.watchword.text}”</p>
+                  <footer>{programme.watchword.reference}</footer>
+                </blockquote>
+              </section>}
               {programme.announcements && programme.announcements.length > 0 && <section className="programme-announcements">
                 <h2>Announcements</h2>
                 <ul>{programme.announcements.map((text) => <li key={text}>{text}</li>)}</ul>

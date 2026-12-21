@@ -47,8 +47,8 @@ const earlierPhotos: GalleryPhoto[] = [
   },
   {
     src: "/gallery/fullsizerender-6.jpg",
-    alt: "Community members gathered for City of Refuge",
-    caption: "Gathered as family",
+    alt: "Drummer and keyboardist rehearsing for worship",
+    caption: "Worship team",
     orientation: "portrait",
   },
   {
@@ -65,8 +65,8 @@ const earlierPhotos: GalleryPhoto[] = [
   },
   {
     src: "/gallery/fullsizerender-9.jpg",
-    alt: "Guests seated during a City of Refuge gathering",
-    caption: "Room to belong",
+    alt: "Three members of the City of Refuge church family standing together",
+    caption: "Church family",
     orientation: "portrait",
   },
   {
@@ -89,14 +89,14 @@ const earlierPhotos: GalleryPhoto[] = [
   },
   {
     src: "/gallery/img-1772.jpg",
-    alt: "Two people in conversation at a City of Refuge gathering",
-    caption: "Conversation and connection",
+    alt: "Two people seated together at a City of Refuge gathering",
+    caption: "Community gathering",
     orientation: "landscape",
   },
   {
     src: "/gallery/img-1773.jpg",
-    alt: "Leaders and guests at the City of Refuge inauguration",
-    caption: "Leaders among us",
+    alt: "A pastor speaking into a microphone at City of Refuge",
+    caption: "The Word preached",
     orientation: "landscape",
   },
   {
@@ -117,36 +117,6 @@ const earlierPhotos: GalleryPhoto[] = [
     caption: "Sound and song",
     orientation: "landscape",
   },
-  {
-    src: "/musicians.jpg",
-    alt: "Drummer and keyboardist rehearsing for worship",
-    caption: "Worship team",
-    orientation: "portrait",
-  },
-  {
-    src: "/pastor-speaking.jpg",
-    alt: "A pastor speaking the Word at City of Refuge",
-    caption: "The Word preached",
-    orientation: "landscape",
-  },
-  {
-    src: "/worship-leader.jpg",
-    alt: "Worship leader singing during a City of Refuge gathering",
-    caption: "Lifted in worship",
-    orientation: "portrait",
-  },
-  {
-    src: "/church-family.jpg",
-    alt: "Members of the City of Refuge church family together",
-    caption: "Church family",
-    orientation: "landscape",
-  },
-  {
-    src: "/community-gathering.jpg",
-    alt: "People attending a City of Refuge community gathering",
-    caption: "Community gathering",
-    orientation: "landscape",
-  },
 ];
 
 const recentPhotoCaptions = [
@@ -160,9 +130,7 @@ const recentPhotoCaptions = [
   ["sunday-2334","An attendee in a cream shirt stands near the windows","Sunday worship"],
   ["sunday-2335","An attendee stands by the window with folded arms","A moment of reflection"],
   ["sunday-2346","A child stands in the aisle holding a small bag","Little steps"],
-  ["sunday-2347","A child walks across the gathering room","Room to explore"],
-  ["sunday-2348","A speaker at the lectern in front of the announcements screen","Sunday announcements"],
-  ["sunday-2349","A speaker and keyboard player at the front of the gathering room","From the front of the room"],
+  ["sunday-2349","A speaker and keyboard player at the front of the gathering room","Sunday announcements"],
   ["sunday-2351","A speaker seated at a table in a red checked jacket","At the table"],
   ["sunday-2354","Attendees seated by the windows during the service","Listening together"],
   ["sunday-2355","An attendee in a gold sweater seated beside a row of chairs","Faces of Sunday"],
@@ -178,6 +146,36 @@ const recentPhotoCaptions = [
 const recentPhotos: GalleryPhoto[] = recentPhotoCaptions.map(
   ([file, alt, caption]) => ({
     src: `/gallery/dec13-${file}.webp`,
+    alt,
+    caption,
+    orientation: "portrait",
+  }),
+);
+
+const christmasPhotoCaptions = [
+  ["sermon", "Pastor at the lectern with the When Heaven Came Down to Earth theme displayed behind him", "When Heaven Came Down to Earth"],
+  ["opening-carol", "Two singers leading The First Noel at the Christmas carol service", "The First Noel"],
+  ["family", "An adult carrying a baby among the congregation", "Every generation"],
+  ["congregational-worship", "Congregation standing as two singers lead worship", "Worship together"],
+  ["keyboard", "Keyboardist accompanying the Christmas carols", "Music in ministry"],
+  ["introduction", "Minister at the lectern introducing the Christmas carol service", "Christmas at City of Refuge"],
+  ["congregation", "People standing together during the Christmas service", "Gathered in faith"],
+  ["prayer", "A speaker holding a microphone beneath the Let Us Pray display", "Let us pray"],
+  ["scripture", "A reader at the lectern with scripture from Isaiah displayed behind him", "The Word of God"],
+  ["little-one", "A child being held by an adult as the carol service continues", "A place for all ages"],
+  ["welcome", "A speaker welcoming the congregation with a minister standing nearby", "Welcoming the church family"],
+  ["praise", "Two worship leaders singing in front of the welcome display", "Praise and worship"],
+  ["praying-together", "Adults and children standing together in the worship room", "Standing together"],
+  ["prayer-leader", "A speaker leading prayer before the congregation", "Leading in prayer"],
+  ["fellowship", "A minister greeting members of the congregation", "Church family"],
+  ["carol-and-keys", "A singer leading The First Noel with a keyboard visible in the foreground", "Carols and music"],
+  ["worship-musician", "Congregation standing with a musician visible at the front", "Serving through music"],
+  ["listening", "An attendee standing near the doors during the service", "A moment of reflection"],
+] as const;
+
+export const christmasPhotos: GalleryPhoto[] = christmasPhotoCaptions.map(
+  ([file, alt, caption]) => ({
+    src: `/gallery/dec20-${file}.webp`,
     alt,
     caption,
     orientation: "portrait",

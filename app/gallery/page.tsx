@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink, PageHero, SiteFrame } from "@/components/site-shell";
-import { galleryPhotos, type GalleryPhoto } from "@/lib/gallery-data";
+import { christmasPhotos, galleryPhotos, type GalleryPhoto } from "@/lib/gallery-data";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: "Gallery | CAC FITA London City of Refuge",
     description: "See moments from our gatherings, worship and church community in London.",
     url: "/gallery",
-    images: [{ url: galleryPhotos[0].src, alt: galleryPhotos[0].alt }],
+    images: [{ url: christmasPhotos[0].src, alt: christmasPhotos[0].alt }],
   },
 };
 
@@ -57,6 +57,19 @@ export default function GalleryPage() {
         </PageHero>
 
         <section className="section gallery-page" id="photos">
+          <div className="container">
+            <div className="event-feature-head">
+              <div>
+                <p className="event-label">December 20, 2026</p>
+                <h2>Christmas <em>Carol Service.</em></h2>
+              </div>
+              <p>Moments of worship, Bible readings, prayer and fellowship as we celebrated Christmas at City of Refuge.</p>
+            </div>
+            <PhotoGrid photos={christmasPhotos} />
+          </div>
+        </section>
+
+        <section className="section gallery-page" id="earlier-gatherings">
           <div className="container">
             <div className="event-feature-head">
               <div>

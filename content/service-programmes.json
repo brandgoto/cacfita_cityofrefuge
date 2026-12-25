@@ -763,5 +763,231 @@
       "reference": "Psalm 119:18",
       "text": "Open my eyes, that I may see wondrous things from Your law."
     }
+  },
+  {
+    "status": "published",
+    "date": "2026-12-27",
+    "time": "10:00 AM",
+    "venue": [
+      "Courtyard by Marriott London — Exeter Room",
+      "864 Exeter Road, London, Ontario, Canada N6E 1L5"
+    ],
+    "items": [
+      {
+        "id": "praise-and-worship",
+        "title": "Praise and Worship"
+      },
+      {
+        "id": "opening-hymn",
+        "title": "Opening Hymn",
+        "hymn": {
+          "number": 74,
+          "title": "For Mercies, Countless as the Sands",
+          "meter": "C.M.",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "For mercies, countless as the sands,",
+                "Which daily I receive",
+                "From Jesus, my Redeemer’s hands,",
+                "My soul, what canst thou give?"
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "Alas! from such a heart as mine,",
+                "What can I bring Him forth?",
+                "My best is stained and dyed with sin,",
+                "My all is nothing worth."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Yet this acknowledgement I’ll make",
+                "For all He has bestowed;",
+                "Salvation’s sacred cup I’ll take,",
+                "And call upon my God."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "The best return for one like me,",
+                "So wretched and so poor,",
+                "Is from His gifts to draw a plea,",
+                "And ask Him still for more."
+              ]
+            },
+            {
+              "label": "Verse 5",
+              "lines": [
+                "I cannot serve Him as I ought,",
+                "No works have I to boast;",
+                "Yet would I glory in the thought",
+                "That I shall owe Him most."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "opening-prayer",
+        "title": "Opening Prayer"
+      },
+      {
+        "id": "scripture-reading",
+        "title": "Scripture Reading"
+      },
+      {
+        "id": "announcement",
+        "title": "Announcement"
+      },
+      {
+        "id": "second-hymn",
+        "title": "Second Hymn",
+        "hymn": {
+          "number": 676,
+          "title": "Rock of Ages, Cleft for Me",
+          "meter": "7.7.7.7.7.7.",
+          "reference": "Psalm 27:5",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "Rock of Ages, cleft for me,",
+                "Let me hide myself in Thee;",
+                "Let the water and the blood,",
+                "From Thy wounded side which flowed,",
+                "Be of sin the double cure,",
+                "Cleanse me from its guilt and power."
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "Not the labours of my hands",
+                "Can fulfil Thy law’s demands;",
+                "Could my zeal no respite know,",
+                "Could my tears for ever flow,",
+                "All for sin could not atone:",
+                "Thou must save, and Thou alone."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Nothing in my hand I bring,",
+                "Simply to Thy cross I cling;",
+                "Naked, come to Thee for dress;",
+                "Helpless, look to Thee for grace;",
+                "Foul, I to the fountain fly;",
+                "Wash me, Saviour, or I die."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "While I draw this fleeting breath,",
+                "When my eyelids close in death,",
+                "When I soar to worlds unknown,",
+                "See Thee on Thy judgment throne,",
+                "Rock of Ages, cleft for me,",
+                "Let me hide myself in Thee."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "sermon",
+        "title": "Sermon"
+      },
+      {
+        "id": "prayer-after-sermon",
+        "title": "Prayer After Sermon"
+      },
+      {
+        "id": "closing-hymn",
+        "title": "Closing Hymn",
+        "hymn": {
+          "number": 724,
+          "title": "Stand Up, Stand Up for Jesus!",
+          "meter": "7.6.7.6.D.",
+          "sections": [
+            {
+              "label": "Verse 1",
+              "lines": [
+                "Stand up, stand up for Jesus,",
+                "Ye soldiers of the cross;",
+                "Lift high His royal banner,",
+                "It must not suffer loss:",
+                "From victory unto victory",
+                "His army shall He lead,",
+                "Till every foe is vanquished,",
+                "And Christ is Lord indeed."
+              ]
+            },
+            {
+              "label": "Verse 2",
+              "lines": [
+                "Stand up, stand up for Jesus,",
+                "The trumpet call obey;",
+                "Forth to the mighty conflict,",
+                "In this His glorious day:",
+                "Ye that are men, now serve Him",
+                "Against unnumbered foes;",
+                "Let courage rise with danger,",
+                "And strength to strength oppose."
+              ]
+            },
+            {
+              "label": "Verse 3",
+              "lines": [
+                "Stand up, stand up for Jesus,",
+                "Stand in His strength alone;",
+                "The arm of flesh will fail you,",
+                "Ye dare not trust your own:",
+                "Put on the gospel armour,",
+                "Each piece put on with prayer;",
+                "Where duty calls, or danger,",
+                "Be never wanting there."
+              ]
+            },
+            {
+              "label": "Verse 4",
+              "lines": [
+                "Stand up, stand up for Jesus,",
+                "The strife will not be long;",
+                "This day the noise of battle,",
+                "The next, the victor’s song:",
+                "To him that overcometh",
+                "A crown of life shall be;",
+                "He with the King of Glory",
+                "Shall reign eternally."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "closing-prayer",
+        "title": "Closing Prayer"
+      },
+      {
+        "id": "watchword",
+        "title": "Watch Word",
+        "watchword": {
+          "reference": "Psalm 119:18",
+          "text": "Open my eyes, that I may see wondrous things from Your law."
+        }
+      },
+      {
+        "id": "benediction",
+        "title": "Benediction"
+      }
+    ]
   }
 ]

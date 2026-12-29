@@ -1,25 +1,57 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { GatheringJsonLd } from "@/components/json-ld";
 import { ArrowDown, CalendarDays, MapPin } from "lucide-react";
 import { ButtonLink, EventSummary, ExpectationGrid, Eyebrow, SectionHeading, SiteFrame, SocialLinks } from "@/components/site-shell";
-import { nextGathering, site } from "@/lib/site-data";
+import { gatheringDateLabel, site, upcomingGatherings, weeklyServiceLabel } from "@/lib/site-data";
+
+export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  const [next] = upcomingGatherings();
+  if (!next.theme && !next.description && !next.artwork) return {};
+  const title = next.promotionTitle ?? next.title;
+  const description = `${next.theme ?? ""} ${gatheringDateLabel(next)} · ${next.time}. ${next.venue}, ${next.addressLines.join(", ")}.`.trim();
+  const images = next.artwork ? [{ url: next.artwork.src, alt: next.artwork.alt, width: next.artwork.width, height: next.artwork.height }] : undefined;
+  return { title, description, openGraph: { title, description, url: "/", images }, twitter: { card: "summary_large_image", title, description, images } };
+}
 
 export default function HomePage() {
+  const [nextGathering] = upcomingGatherings();
+  const promoted = nextGathering.artwork || nextGathering.theme || nextGathering.description;
   return <SiteFrame><main>
-    <section className="home-hero">
+    {promoted && <GatheringJsonLd gathering={nextGathering} />}
+    {promoted ? (
+      <section className="featured-gathering">
+        <div className={nextGathering.artwork ? "container featured-gathering-grid" : "container featured-gathering-copy-only"}>
+          <div className="featured-gathering-copy">
+            <Eyebrow light>{site.movement}</Eyebrow>
+            <h1>{nextGathering.promotionTitle ?? nextGathering.title}</h1>
+            {nextGathering.theme && <p className="featured-gathering-theme">{nextGathering.theme}</p>}
+            {nextGathering.description && <p className="hero-copy">{nextGathering.description}</p>}
+            <p className="featured-gathering-date"><time dateTime={nextGathering.isoDate}>{gatheringDateLabel(nextGathering)}</time> · {nextGathering.time}</p>
+            <p className="featured-gathering-address"><strong>{nextGathering.venue}</strong><br />{nextGathering.addressLines.join(", ")}</p>
+            <div className="button-row"><ButtonLink href="/visit#coming">Plan Your Visit</ButtonLink><ButtonLink href={nextGathering.directionsUrl} tone="white" external>Get Directions</ButtonLink></div>
+          </div>
+          {nextGathering.artwork && <Image className="featured-flyer" src={nextGathering.artwork.src} alt={nextGathering.artwork.alt} width={nextGathering.artwork.width} height={nextGathering.artwork.height} sizes="(max-width: 680px) 100vw, 45vw" priority />}
+        </div>
+      </section>
+    ) : <section className="home-hero">
       <Image className="home-hero-image" src="/gallery/dec13-prayer-and-keys.webp" alt="A minister leads prayer beside a keyboard player at City of Refuge" fill priority sizes="100vw" />
       <div className="home-hero-shade" />
       <div className="container home-hero-content">
         <Eyebrow light>Rooted in Faith Together</Eyebrow>
         <h1 className="home-hero-statement">A place to worship.<br /><span>A place to grow.</span><br />A place to belong.</h1>
-        <p className="hero-copy">Welcome to CAC FITA London City of Refuge — a Christ-centred church community in London, Ontario, growing together in faith, fellowship and purpose.</p>
-        <div className="button-row"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href={site.joinUrl} tone="white" external>Join our community</ButtonLink></div>
+        <p className="hero-copy">Welcome to CAC FITA London City of Refuge — a Christ-centred church community in London, Ontario, Canada, growing together in faith, fellowship and purpose.</p>
+        <p className="hero-weekly">{weeklyServiceLabel}<br /><span>{site.venue} · {site.city}</span></p>
+        <div className="button-row"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href={site.directionsUrl} tone="white" external>Get Directions</ButtonLink></div>
       </div>
       <a className="hero-scroll" href="#welcome"><ArrowDown />Discover City of Refuge</a>
-    </section>
+    </section>}
 
     <section className="event-ribbon" aria-label="Next in-person gathering"><div className="container event-ribbon-grid">
-      <div><CalendarDays /><span><small>Our next in-person gathering</small><strong>{nextGathering.day}, {nextGathering.date} · {nextGathering.time}</strong></span></div>
-      <div><MapPin /><span><small>London, Ontario</small><strong>{site.venue}</strong></span></div>
+      <div><CalendarDays /><span><small>{weeklyServiceLabel}</small><strong>Next gathering · {gatheringDateLabel(nextGathering)} · {nextGathering.time}</strong></span></div>
+      <div><MapPin /><span><small>{site.city}</small><strong>{nextGathering.venue}</strong></span></div>
       <ButtonLink href="/visit" tone="outline">Plan your visit</ButtonLink>
     </div></section>
 
@@ -36,13 +68,13 @@ export default function HomePage() {
     </div></section>
 
     <section className="section launch-section"><div className="container">
-      <SectionHeading eyebrow="Gather with us" title={<>December at <em>City of Refuge.</em></>} copy="Join us for a Special Sunday Service and come celebrate Christmas with carols and a community food giveaway." />
-      <EventSummary />
-      <div className="section-actions"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href="/events#christmas-carol" tone="outline">Christmas Carol details</ButtonLink></div>
+      <SectionHeading eyebrow="Gather with us" title={<>Worship with us <em>every Sunday.</em></>} copy="Come for worship, biblical teaching, prayer and meaningful fellowship in London, Ontario, Canada." />
+      <EventSummary gathering={nextGathering} />
+      <div className="section-actions"><ButtonLink href="/visit">Plan your visit</ButtonLink><ButtonLink href="/events#upcoming" tone="outline">Upcoming services</ButtonLink></div>
     </div></section>
 
     <section className="community-proof"><div className="container community-proof-grid">
-      <div className="community-proof-copy"><Eyebrow light>We’ve begun</Eyebrow><h2>A real community,<br /><em>growing together.</em></h2><p>Our first gathering marked the beginning of a new church community here in London. Now we are continuing to build a place centred on Christ, genuine relationships, spiritual growth and purpose.</p><div className="button-row"><ButtonLink href="/visit">Come worship with us</ButtonLink><ButtonLink href="/gallery" tone="white">View gallery</ButtonLink></div></div>
+      <div className="community-proof-copy"><Eyebrow light>Our church family</Eyebrow><h2>A real community,<br /><em>growing together.</em></h2><p>We are building a Christ-centred church community in London, Ontario, Canada, where genuine relationships, spiritual growth and purpose thrive.</p><div className="button-row"><ButtonLink href="/visit">Come worship with us</ButtonLink><ButtonLink href="/gallery" tone="white">View gallery</ButtonLink></div></div>
       <div className="community-proof-image"><Image src="/gallery/dec13-sunday-2356.webp" alt="People seated together during worship, including an adult holding a child" fill sizes="(max-width: 980px) 100vw, 55vw" /></div>
     </div></section>
 

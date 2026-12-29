@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ProgrammeScreen } from "@/components/service-programme";
+import { site, weeklyServiceLabel } from "@/lib/site-data";
 import { weeklyProgramme } from "@/lib/service-programmes";
 
 export const dynamic = "force-dynamic";
 
 const title = "Sunday Service — Order of Service";
-const description = "Follow the Sunday order of service, hymns and weekly watchword at CAC FITA London City of Refuge in London, Ontario.";
+const description = `Follow the order of service, hymns and watchword at CAC FITA London City of Refuge in ${site.city}. ${weeklyServiceLabel}.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -16,6 +17,6 @@ export const metadata: Metadata = {
 };
 
 export default function OrderOfServicePage() {
-  const { current, latestPast } = weeklyProgramme();
-  return <ProgrammeScreen programme={current} latestPast={latestPast} />;
+  const { current, latestPast, gathering } = weeklyProgramme();
+  return <ProgrammeScreen programme={current} latestPast={latestPast} gathering={gathering} />;
 }

@@ -6,7 +6,7 @@ import { christmasPhotos, galleryPhotos, type GalleryPhoto } from "@/lib/gallery
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Moments from CAC FITA London City of Refuge — worship, prayer, community and the beginning of our church family in London, Ontario.",
+    "Moments from CAC FITA London City of Refuge — worship, prayer, community and the beginning of our church family in London, Ontario, Canada.",
   alternates: { canonical: "/gallery" },
   openGraph: {
     title: "Gallery | CAC FITA London City of Refuge",

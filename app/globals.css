@@ -626,3 +626,67 @@ h2 em,h1 em { color:var(--gold); font-weight:400; }
   .programme-sequence :is(summary,h3,h4) { break-after:avoid; }
   .programme-lyrics > div,.programme-watchword { break-inside:avoid; }
 }
+
+/* The current service and evergreen visitor invitation. */
+.featured-gathering { background:var(--navy); color:white; padding:112px 0 44px; }
+.featured-gathering-grid { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:clamp(32px,6vw,86px); }
+.featured-gathering-copy-only { max-width:850px; }
+.featured-gathering-copy h1 { max-width:650px; margin:0 0 25px; font-size:clamp(3.4rem,5.9vw,6.2rem); line-height:.94; }
+.featured-gathering-theme { color:var(--gold); font:italic clamp(1.35rem,2.2vw,1.85rem)/1.36 Georgia,serif; margin:0 0 18px; }
+.featured-gathering-date { color:var(--gold); font-weight:800; font-size:clamp(1.05rem,1.6vw,1.32rem); margin:24px 0 10px; }
+.featured-gathering-address { color:#dbe5ec; margin:0 0 24px; overflow-wrap:break-word; }
+.featured-flyer { width:100%; max-width:435px; height:auto; justify-self:center; object-fit:contain; box-shadow:0 20px 50px rgb(0 0 0 / 30%); }
+.hero-weekly { color:var(--gold); font-weight:800; margin:20px 0 0; }
+.hero-weekly span { color:#dbe5ec; font-weight:500; font-size:.88rem; }
+.footer-directions { display:inline-block; text-decoration:underline; text-underline-offset:3px; font-size:.85rem; color:var(--gold); }
+.service-schedule-list { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.schedule-event { min-width:0; padding:32px; background:white; border:1px solid var(--line); }
+.schedule-event-featured { grid-column:1/-1; display:grid; grid-template-columns:1fr minmax(180px,270px); gap:40px; align-items:center; background:#fff; }
+.schedule-event h3 { margin:0 0 18px; font:500 clamp(1.6rem,3vw,2.25rem)/1.12 Georgia,serif; letter-spacing:-.035em; }
+.schedule-event p:not(.event-label) { color:var(--muted); }
+.schedule-event .button-row { margin-top:20px; }
+.schedule-event > img { width:100%; height:auto; object-fit:contain; }
+.schedule-event .underline { display:inline-block; margin-top:14px; }
+.outreach-hero { position:relative; background:var(--navy); color:white; padding:125px 0 62px; overflow:hidden; }
+.outreach-hero-ads { padding-top:110px; }
+.outreach-background { object-fit:cover; object-position:center; }
+.outreach-shade { position:absolute; inset:0; background:linear-gradient(90deg,rgb(3 19 33 / 96%),rgb(3 19 33 / 88%) 54%,rgb(3 19 33 / 72%)); }
+.outreach-grid { display:grid; grid-template-columns:1fr minmax(0,.88fr); align-items:center; gap:clamp(30px,5vw,74px); position:relative; z-index:1; }
+.outreach-copy { min-width:0; }
+.outreach-copy h1 { font-size:clamp(3.15rem,5.2vw,5.6rem); margin:0 0 22px; }
+.outreach-description { max-width:580px; color:#dce5eb; font-size:1.05rem; margin-bottom:24px; }
+.outreach-weekly { color:var(--gold); font-weight:800; font-size:1.3rem; letter-spacing:.035em; margin:0 0 7px; }
+.outreach-copy address { font-style:normal; line-height:1.5; color:#dce5eb; margin:0 0 24px; }
+.outreach-next { color:#dce5eb; margin:24px 0 0; font-size:.85rem; }
+.outreach-social { margin-top:20px; }
+.outreach-form { color:var(--ink); min-width:0; padding:34px; scroll-margin-top:16px; }
+.outreach-form select { width:100%; min-width:0; text-overflow:ellipsis; }
+.outreach-form .form-grid > label { min-width:0; }
+.outreach-form .lead-form { margin-top:20px; }
+.outreach-form .form-grid { gap:14px; }
+.outreach-form .lead-form input:not([type="checkbox"]),.outreach-form .lead-form select { height:44px; }
+.outreach-form .field-full,.outreach-form .consent { margin-top:15px; }
+.outreach-form .form-submit { margin-top:18px; }
+.outreach-form .form-grid > label input { width:100%; }
+.contact-location { padding:22px 0; margin:0 0 18px; border-bottom:1px solid var(--line); }
+.contact-location h3 { font:500 1.45rem/1.25 Georgia,serif; }
+.contact-location p { margin:0 0 14px; }
+
+@media (max-width:980px) {
+  .outreach-grid { grid-template-columns:1fr 1fr; gap:30px; }
+  .outreach-copy h1 { font-size:clamp(2.8rem,5.5vw,4.4rem); }
+  .outreach-form { padding:28px 20px; }
+  .outreach-form .form-grid { grid-template-columns:1fr; gap:12px; }
+}
+@media (max-width:680px) {
+  .featured-gathering { padding:112px 0 35px; }
+  .featured-gathering-grid,.outreach-grid,.service-schedule-list,.schedule-event-featured { grid-template-columns:1fr; gap:28px; }
+  .featured-gathering-copy h1 { font-size:clamp(3.1rem,12vw,4.8rem); }
+  .featured-flyer { max-width:100%; }
+  .outreach-hero { padding:112px 0 34px; }
+  .outreach-copy h1 { font-size:clamp(2.8rem,11vw,4.6rem); }
+  .outreach-hero-ads { padding-top:105px; }
+  .outreach-form { padding:28px 20px; }
+  .schedule-event { padding:25px; }
+  .schedule-event-featured > img { max-width:320px; justify-self:center; }
+}

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, CalendarDays, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { SocialBrandIcon } from "@/components/social-icons";
-import { expectations, gatheringTimePending, site, socialLinks } from "@/lib/site-data";
+import { expectations, site, socialLinks, weeklyServiceLabel, type Gathering } from "@/lib/site-data";
 
 const nav = [["Home", "/"], ["About", "/about"], ["Events", "/events"], ["Order of Service", "/order-of-service"], ["Gallery", "/gallery"], ["Visit", "/visit"], ["Connect", "/connect"]] as const;
 
@@ -23,7 +23,7 @@ export function Navbar() {
     if (pathname === href) window.scrollTo({ top: 0, behavior: "instant" });
   }
   return <header className="site-nav"><div className="nav-inner">
-    <Link className="brand-lockup" href="/" aria-label="City of Refuge home" onNavigate={() => handleMenuNavigate("/")}><Image src="/cac-logo.png" alt="" width={357} height={298} priority /><span><small>CAC FITA London</small><strong>City of Refuge</strong></span></Link>
+    <Link className="brand-lockup" href="/" aria-label="City of Refuge home" onNavigate={() => handleMenuNavigate("/")}><Image src="/cac-logo.png" alt="" width={357} height={298} priority /><span><small>CACFITA · London, Canada</small><strong>City of Refuge</strong></span></Link>
     <nav className="desktop-links" aria-label="Main navigation">{nav.map(([label, href]) => <Link className={isActive(href) ? "active" : ""} aria-current={isActive(href) ? "page" : undefined} key={href} href={href} onNavigate={() => handleMenuNavigate(href)}>{label}</Link>)}</nav>
     <ButtonLink href="/visit">Plan your visit</ButtonLink>
     <button className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
@@ -31,21 +31,22 @@ export function Navbar() {
 }
 
 export function Footer() {
-  const liveSocial = socialLinks.filter((item) => item.href !== "#");
+  const liveSocial = socialLinks;
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
           <Image src="/cac-logo.png" alt="" width={357} height={298} />
           <div>
-            <small>CAC FITA London</small>
+            <small>CACFITA · London, Canada</small>
             <strong>City of Refuge</strong>
-            <p>London, Ontario, Canada</p>
+            <p>{site.city}</p>
           </div>
         </div>
         <div>
-          <p className="footer-kicker">A place to grow</p>
-          <p>A Christ-centred community for faith, prayer, worship, biblical teaching and life together.</p>
+          <p className="footer-kicker">{weeklyServiceLabel}</p>
+          <p><strong>{site.venue}</strong><br />{site.addressLines.join(", ")}</p>
+          <a className="footer-directions" href={site.directionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>
           {liveSocial.length > 0 && (
             <nav className="footer-social" aria-label="Social links">
               {liveSocial.map((item) => (
@@ -70,7 +71,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 CAC FITA London City of Refuge</span>
+        <span>© CAC FITA London City of Refuge</span>
         <span>{site.movement}</span>
       </div>
     </footer>
@@ -123,7 +124,7 @@ export function ExpectationGrid() { return <div className="feature-grid">{expect
 export function SocialLinks({ dark = false }: { dark?: boolean }) {
   return (
     <div className={`social-links ${dark ? "social-links-dark" : ""}`}>
-      {socialLinks.filter((item) => item.href !== "#").map((item) => (
+      {socialLinks.map((item) => (
         <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.label} (opens in a new tab)`}>
           <span>{item.label}</span>
           <small>{item.label === "WhatsApp" ? "Join the conversation" : "Follow us"}</small>
@@ -134,28 +135,12 @@ export function SocialLinks({ dark = false }: { dark?: boolean }) {
   );
 }
 
-export function EventSummary() {
+export function EventSummary({ gathering }: { gathering: Gathering }) {
   return (
     <div className="event-summary">
-      <div className="event-theme">
-        <small>December 2026</small>
-        <h2>Gather with us</h2>
-        <p>Everyone is welcome.</p>
-      </div>
-      <div className="event-times">
-        {site.gatherings.map((gathering) => (
-          <div key={gathering.id}>
-            <span>{gathering.title}</span>
-            <strong><time dateTime={gathering.isoDate}>{gathering.day}, {gathering.shortDate}</time></strong>
-            <em>{gathering.time ?? gatheringTimePending}</em>
-          </div>
-        ))}
-      </div>
-      <div className="event-location">
-        <small>Both events take place at</small>
-        <strong>{site.venue}</strong>
-        <span>{site.addressLines.join(" · ")}</span>
-      </div>
+      <div className="event-theme"><small>{weeklyServiceLabel}</small><h2>Gather with us</h2><p>Everyone is welcome.</p></div>
+      <div className="event-times"><div><span>{gathering.title}</span><strong><time dateTime={gathering.isoDate}>{gathering.day}, {gathering.date}</time></strong><em>{gathering.time}</em></div></div>
+      <div className="event-location"><small>Meet us at</small><strong>{gathering.venue}</strong><span>{gathering.addressLines.join(" · ")}</span></div>
     </div>
   );
 }

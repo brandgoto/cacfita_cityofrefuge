@@ -1,4 +1,5 @@
 import records from "@/content/service-programmes.json";
+import { gatheringOn, upcomingGatherings, site } from "@/lib/site-data";
 
 export type ProgrammeItem = {
   id: string;
@@ -33,18 +34,13 @@ export type ServiceProgramme = {
 };
 
 const programmes = records as ServiceProgramme[];
-export const publishedProgrammes = programmes.filter(({ status }) => status === "published");
-
-const torontoCalendar = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit",
+export const publishedProgrammes = programmes.filter(({ status }) => status === "published").map((programme) => {
+  const gathering = programme.date >= site.service.startDate ? gatheringOn(programme.date) : undefined;
+  return gathering ? { ...programme, time: gathering.time, venue: [gathering.venue, ...gathering.addressLines] } : programme;
 });
 
 export function programmeSunday(now = new Date()) {
-  const parts = torontoCalendar.formatToParts(now);
-  const part = (key: string) => Number(parts.find(({ type }) => type === key)?.value);
-  const date = new Date(Date.UTC(part("year"), part("month") - 1, part("day")));
-  date.setUTCDate(date.getUTCDate() + (7 - date.getUTCDay()) % 7);
-  return date.toISOString().slice(0, 10);
+  return upcomingGatherings(now, 1)[0].isoDate;
 }
 
 export function formatServiceDate(date: string) {
@@ -58,8 +54,9 @@ export function findProgramme(date: string) {
 }
 
 export function weeklyProgramme(now = new Date()) {
-  const sunday = programmeSunday(now);
+  const gathering = upcomingGatherings(now, 1)[0];
+  const sunday = gathering.isoDate;
   const latestPast = publishedProgrammes.filter(({ date }) => date < sunday)
     .sort((a, b) => b.date.localeCompare(a.date))[0];
-  return { current: findProgramme(sunday), latestPast };
+  return { current: findProgramme(sunday), latestPast, gathering };
 }

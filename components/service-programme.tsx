@@ -2,24 +2,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFrame, Eyebrow } from "@/components/site-shell";
 import { ServiceReader, ShareProgramme } from "@/components/service-reader";
+import { type Gathering } from "@/lib/site-data";
 import { formatServiceDate, type ServiceProgramme } from "@/lib/service-programmes";
 
-export function ProgrammeScreen({ programme, latestPast, archive = false }: {
+export function ProgrammeScreen({ programme, latestPast, gathering, archive = false }: {
   programme?: ServiceProgramme;
   latestPast?: ServiceProgramme;
   archive?: boolean;
+  gathering?: Gathering;
 }) {
+  const serviceDate = programme?.date ?? gathering?.isoDate;
   return (
     <SiteFrame>
       <main className="programme">
         <header className="programme-masthead">
           <div className="container programme-width">
             <Image src="/cac-logo.png" alt="Christ Apostolic Church crest" width={357} height={298} priority />
-            <p className="programme-church">Christ Apostolic Church (First in the Americas)<br />London City of Refuge, Canada</p>
+            <p className="programme-church">Christ Apostolic Church (First in the Americas)<br />City of Refuge, London, Ontario, Canada</p>
             <Eyebrow light>{archive ? "Programme archive" : "Worship with us"}</Eyebrow>
             <h1>Sunday Service <span>Order of Service</span></h1>
-            {programme && <p className="programme-date">
-              <time dateTime={programme.date}>{formatServiceDate(programme.date)}</time> · {programme.time}
+            {serviceDate && <p className="programme-date">
+              <time dateTime={serviceDate}>{formatServiceDate(serviceDate)}</time> · {programme?.time ?? gathering?.time}
             </p>}
             <p className="programme-signature">Rooted in Faith Together.</p>
           </div>
@@ -56,7 +59,8 @@ export function ProgrammeScreen({ programme, latestPast, archive = false }: {
             </>
           ) : (
             <section className="programme-empty">
-              <h2>This Sunday’s order of service will be available soon.</h2>
+              <h2>The next order of service will be available soon.</h2>
+              {gathering && <p>{gathering.title} · {gathering.venue}<br />{gathering.addressLines.join(", ")}</p>}
               {latestPast && <p><Link href={`/order-of-service/${latestPast.date}`}>View the programme for {formatServiceDate(latestPast.date)}</Link></p>}
               <ShareProgramme />
             </section>

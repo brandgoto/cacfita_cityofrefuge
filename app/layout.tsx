@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { SiteJsonLd } from "@/components/json-ld";
 import { TrackingScripts } from "@/components/tracking";
-import { site } from "@/lib/site-data";
+import { site, weeklyServiceLabel } from "@/lib/site-data";
 import "./globals.css";
 
-const titleDefault = "CAC FITA London City of Refuge | Church in London, Ontario";
+const titleDefault = `CAC FITA London City of Refuge | Church in ${site.city}`;
 const description =
-  "CAC FITA London City of Refuge is a Christ-centred church community in London, Ontario. Join us for worship, biblical teaching, prayer and genuine community.";
+  `CAC FITA London City of Refuge is a Christ-centred church community in ${site.city}. ${weeklyServiceLabel} at ${site.venue}. Join us for worship, biblical teaching, prayer and fellowship.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),

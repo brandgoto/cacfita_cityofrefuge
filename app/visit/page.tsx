@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
-import { BookOpen, Clock3, Heart, MapPin, Shirt, Users } from "lucide-react";
-import { LeadForm } from "@/components/lead-form";
-import { ButtonLink, PageHero, SiteFrame } from "@/components/site-shell";
-import { nextGathering, site } from "@/lib/site-data";
+import { BookOpen, Heart, Shirt, Users } from "lucide-react";
+import { VisitInvitation } from "@/components/visit-invitation";
+import { ButtonLink, SiteFrame } from "@/components/site-shell";
+import { site, upcomingGatherings, weeklyServiceLabel } from "@/lib/site-data";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Plan Your Visit",
-  description: "Plan your first Sunday at CAC FITA London City of Refuge. Find our next gathering, venue directions and what to expect.",
+  description: `Visit CAC FITA London City of Refuge in ${site.city}. ${weeklyServiceLabel} at ${site.venue}. Plan your visit and get directions.`,
   alternates: { canonical: "/visit" },
   openGraph: {
     title: "Plan Your Visit | CAC FITA London City of Refuge",
-    description: "Your first Sunday starts here. Come worship, connect and grow with City of Refuge in London, Ontario.",
+    description: `${weeklyServiceLabel} in ${site.city}. Come worship, connect and grow with City of Refuge.`,
     url: "/visit",
     images: [{ url: "/gallery/img-1770.jpg", alt: "A guest at a City of Refuge gathering in London" }],
   },
@@ -26,13 +26,18 @@ const expectations = [
 ];
 
 export default function VisitPage() { return <SiteFrame><main>
-  <PageHero eyebrow="Plan your visit" title={<>Your first Sunday<br /><em>starts here.</em></>} copy="Whether you’re looking for a church home, exploring faith, or simply looking for a community to worship with, you’re welcome at City of Refuge." image="/gallery/img-1770.jpg"><ButtonLink href="#coming">Let us know you’re coming</ButtonLink><ButtonLink href={site.directionsUrl} tone="white" external>Get directions</ButtonLink></PageHero>
-
-  <section className="section visit-details" id="details"><div className="container visit-layout"><div><p className="event-label">Our next in-person gathering</p><h2>{nextGathering.day},<br /><em>{nextGathering.shortDate}</em></h2><p className="large-copy">We’d love to welcome you at Courtyard by Marriott London.</p><p>Join us for the {nextGathering.title} at {nextGathering.time}.</p><ButtonLink href="#coming" tone="navy">Let us know you’re coming</ButtonLink><p><Link href="/events#christmas-carol" className="underline">Christmas Carol &amp; Community Food Giveaway details</Link></p></div><div className="visit-card"><div><Clock3 /><span><small>Next gathering</small><strong>{nextGathering.day}, {nextGathering.date}</strong><em>{nextGathering.time}</em></span></div><div><MapPin /><span><small>{site.venue}</small><strong>864 Exeter Road, London, Ontario</strong></span></div><ButtonLink href={site.directionsUrl} external>Open in Google Maps</ButtonLink></div></div></section>
+  <VisitInvitation mode="visit" gatherings={upcomingGatherings()} />
 
   <section className="section first-visit"><div className="container"><div className="event-feature-head"><div><p className="event-label">What to expect</p><h2>Come with confidence.<br /><em>There is room for you.</em></h2></div><p>No pressure and no need to have everything figured out. We want your first visit to feel easy.</p></div><div className="visit-question-grid">{expectations.map(({ icon: Icon, title, copy }) => <article key={title}><Icon /><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
 
-  <section className="section connect-page" id="coming"><div className="container form-layout"><div className="form-intro"><p className="event-label">Planning a visit</p><h2>Tell us you’re <em>coming.</em></h2><p>Share a few details so we can keep you updated and look forward to welcoming you in person.</p></div><div className="form-panel"><h2>Plan your visit</h2><p>Required fields are marked with an asterisk.</p><Suspense fallback={<p>Loading form…</p>}><LeadForm mode="visit" /></Suspense></div></div></section>
+  <section className="section visit-details"><div className="container">
+    <div className="event-feature-head"><div><p className="event-label">Frequently asked questions</p><h2>Before your <em>first visit.</em></h2></div><p>We look forward to welcoming you to City of Refuge.</p></div>
+    <div className="visit-question-grid">
+      <article><h3>When do you meet?</h3><p>{weeklyServiceLabel} Eastern Time. See the upcoming service information above for any special arrangements.</p></article>
+      <article><h3>Where do you meet?</h3><p>{site.venue}<br />{site.addressLines.join(", ")}.</p><a href={site.directionsUrl} className="underline" target="_blank" rel="noopener noreferrer">Get directions</a></article>
+      <article><h3>Do I need to register?</h3><p>Everyone is welcome. Use the visit form if you’d like the team to help you plan your first Sunday.</p></article>
+    </div>
+  </div></section>
 
   <section className="visit-cta"><div className="container"><span>Ready to become part of the community?</span><h2>Join City of Refuge.</h2><p>Planning a visit is for your first Sunday. Joining through Pewly is for sharing your church information and becoming part of the community.</p><div className="button-row"><ButtonLink href={site.joinUrl} external>Join City of Refuge</ButtonLink><ButtonLink href="/connect" tone="white">Ask a question</ButtonLink></div></div></section>
 </main></SiteFrame>; }

@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { trackLead } from "@/components/tracking";
-import { CONNECT_DESCRIPTIONS, INTERESTED_DAYS, type FormMode } from "@/lib/enquiry";
+import { CONNECT_DESCRIPTIONS, type FormMode, type VisitOption } from "@/lib/enquiry";
 
 const DAY_MODES = new Set<FormMode>(["ads", "visit"]);
 
@@ -14,7 +14,7 @@ const submitLabel: Record<FormMode, string> = {
   visit: "Let us know you’re coming",
 };
 
-export function LeadForm({ mode }: { mode: FormMode }) {
+export function LeadForm({ mode, dayOptions = [] }: { mode: FormMode; dayOptions?: VisitOption[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const search = useSearchParams();
@@ -51,7 +51,7 @@ export function LeadForm({ mode }: { mode: FormMode }) {
       </div>
       {asksForDay ? (
         <>
-          <label className="field-full">Which gathering are you interested in? *<select name="interested_day" required defaultValue=""><option value="" disabled>Select one</option>{INTERESTED_DAYS.map((option) => <option key={option}>{option}</option>)}</select></label>
+          <label className="field-full">Which gathering are you interested in? *<select name="interested_day" required defaultValue=""><option value="" disabled>Select one</option>{dayOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</select></label>
           <label className="field-full">Number of guests <span>Optional</span><input name="guests" type="number" min="0" max="20" inputMode="numeric" /></label>
         </>
       ) : (

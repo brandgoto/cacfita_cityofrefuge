@@ -1,4 +1,4 @@
-import { site } from "@/lib/site-data";
+import { gatheringDateLabel, gatheringOn, serviceSchedule, type Gathering } from "@/lib/site-data";
 
 export const FORM_SOURCES = {
   ads: "Ads",
@@ -8,7 +8,25 @@ export const FORM_SOURCES = {
 
 export type FormMode = keyof typeof FORM_SOURCES;
 
-export const INTERESTED_DAYS = [...site.gatherings.map(({ day, shortDate }) => `${day}, ${shortDate}`), "A future Sunday", "I’d just like more information"];
+const OTHER_VISIT_OPTIONS = ["A future Sunday", "I’d just like more information"] as const;
+
+export type VisitOption = { value: string; label: string };
+
+export function visitOptions(gatherings: Gathering[]): VisitOption[] {
+  return [
+    ...gatherings.map((gathering) => ({ value: gathering.isoDate, label: `${gatheringDateLabel(gathering)} · ${gathering.time} · ${gathering.title}` })),
+    ...OTHER_VISIT_OPTIONS.map((value) => ({ value, label: value })),
+  ];
+}
+
+function selectedGathering(value: string) {
+  const exact = gatheringOn(value);
+  if (exact) return exact;
+  // Accept a date from the former registration form if a visitor still has it open.
+  return serviceSchedule.overrides.map((event) => gatheringOn(event.date ?? event.recurringDate)).find(
+    (event) => event && value === `${event.day}, ${event.shortDate}`,
+  );
+}
 export const CONNECT_DESCRIPTIONS = [
   "I’m looking for a church",
   "I’d like to attend an upcoming program",
@@ -30,6 +48,7 @@ export type Enquiry = {
   email: string;
   phone: string;
   interestedDay?: string;
+  interestedDate?: string;
   guests?: number;
   enquiry?: string;
   consent?: true;
@@ -119,8 +138,15 @@ export function parseEnquiry(input: unknown): ParsedEnquiry {
 
   if (DAY_MODES.has(formType)) {
     const interestedDay = text(data.interested_day);
-    if (!INTERESTED_DAYS.includes(interestedDay)) return { ok: false };
-    enquiry.interestedDay = interestedDay;
+    const gathering = selectedGathering(interestedDay);
+    if (gathering) {
+      enquiry.interestedDate = gathering.isoDate;
+      enquiry.interestedDay = `${gatheringDateLabel(gathering)} · ${gathering.time}`;
+    } else if (OTHER_VISIT_OPTIONS.some((option) => option === interestedDay)) {
+      enquiry.interestedDay = interestedDay;
+    } else {
+      return { ok: false };
+    }
     const guests = optionalGuests(data.guests);
     if (guests === null) return { ok: false };
     if (guests !== undefined) enquiry.guests = guests;
